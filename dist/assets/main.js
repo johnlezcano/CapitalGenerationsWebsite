@@ -11,13 +11,13 @@
     node.textContent = String(new Date().getFullYear());
   });
 
-  const setHeaderState = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-  };
-
-  setHeaderState();
-  window.addEventListener('scroll', setHeaderState, { passive: true });
+  const headerSentinel = document.querySelector('[data-header-sentinel]');
+  if (header && headerSentinel && 'IntersectionObserver' in window) {
+    const headerObserver = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('is-scrolled', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    headerObserver.observe(headerSentinel);
+  }
 
   const menuToggleLabel = menuToggle?.querySelector('.sr-only');
 

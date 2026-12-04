@@ -216,6 +216,15 @@ h3 {
   height: 21px;
 }
 
+.header-scroll-sentinel {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
 .site-header {
   position: sticky;
   top: 0;

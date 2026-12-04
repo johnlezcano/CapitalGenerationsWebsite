@@ -1,0 +1,44 @@
+{
+  "services_css": {
+    "before_raw": 94618,
+    "after_raw": 22306,
+    "before_gzip": 15953,
+    "after_gzip": 5608,
+    "separate_requests_before": 1,
+    "separate_requests_after": 0
+  },
+  "logo": {
+    "before_bytes": 18486,
+    "after_bytes": 9574,
+    "visible_pixels": "identical"
+  },
+  "services_html_and_css_gzip": {
+    "before": 22139,
+    "after": 11618
+  },
+  "preview_load_ms": {
+    "before": [
+      72.1,
+      139.3,
+      109.8
+    ],
+    "after": [
+      91.3,
+      92.5,
+      87.6
+    ]
+  },
+  "preview_dom_content_loaded_ms": {
+    "before": [
+      71.9,
+      70.2,
+      109.4
+    ],
+    "after": [
+      89.7,
+      91.9,
+      87.3
+    ]
+  },
+  "timing_limitations": "Unthrottled local desktop preview; analytics disabled only in QA copies; three isolated runs per version. Mixed timing results do not establish a PageSpeed score or mobile speed improvement."
+}

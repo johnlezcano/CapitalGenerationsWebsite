@@ -13,5 +13,9 @@
   },
   "engines": {
     "node": ">=20.9"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3",
+    "purgecss": "8.0.0"
   }
 }

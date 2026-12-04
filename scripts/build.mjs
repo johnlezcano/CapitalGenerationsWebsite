@@ -5,6 +5,7 @@ import { site } from '../site.config.mjs';
 import { buildPages } from '../src/content.mjs';
 import { renderDocument } from '../src/template.mjs';
 import { ctaBand, eyebrow, primaryButton, secondaryButton } from '../src/components.mjs';
+import { minifyCss, servicesStyles } from './styles.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -36,10 +37,15 @@ async function build() {
   await mkdir(path.join(dist, 'assets', 'images'), { recursive: true });
 
   await cp(path.join(root, 'public'), dist, { recursive: true, force: true });
-  await copyFile(path.join(root, 'src', 'styles.css'), path.join(dist, 'assets', 'styles.css'));
+  const css = await readFile(path.join(root, 'src', 'styles.css'), 'utf8');
+  const javascript = await readFile(path.join(root, 'src', 'main.js'), 'utf8');
+  await writeFile(path.join(dist, 'assets', 'styles.css'), minifyCss(css));
   await copyFile(path.join(root, 'src', 'main.js'), path.join(dist, 'assets', 'main.js'));
 
   const pages = buildPages(site);
+  const services = pages.find((page) => page.path === '/services');
+  if (!services) throw new Error('Services page is missing.');
+  services.inlineStyles = await servicesStyles(css, renderDocument({ site, page: services }), javascript);
   for (const page of pages) {
     await writePage(page);
   }

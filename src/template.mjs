@@ -28,7 +28,7 @@ function header(site, currentPath) {
   return `<header class="site-header" data-site-header>
     <div class="container site-header__inner">
       <a class="brand" href="/" aria-label="Capital Generations home">
-        <img src="/assets/images/logo-capital-generations.png" width="566" height="240" alt="Capital Generations" />
+        <img src="/assets/images/logo-capital-generations-566.webp" width="566" height="240" alt="Capital Generations" />
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <span class="sr-only">Open navigation</span>
@@ -67,7 +67,7 @@ function footer(site) {
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <a class="brand brand--footer" href="/" aria-label="Capital Generations home">
-            <img src="/assets/images/logo-capital-generations.png" width="566" height="240" alt="Capital Generations" />
+            <img src="/assets/images/logo-capital-generations-566.webp" width="566" height="240" alt="Capital Generations" />
           </a>
           <p>We hire, train, and manage SDR and AE teams for growing B2B companies.</p>
           <div class="footer-contact-list" aria-label="Capital Generations contact details">
@@ -255,13 +255,14 @@ export function renderDocument({ site, page }) {
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/icon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icon-180.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+  ${page.inlineStyles ? `<style>${page.inlineStyles}</style>` : '<link rel="stylesheet" href="/assets/styles.css" />'}
   <script type="application/ld+json">${JSON.stringify(schemas)}</script>
   ${googleTag}
   <script src="/assets/main.js" defer></script>
 </head>
 <body class="${esc(page.bodyClass || '')}" data-page-path="${path}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <span class="header-scroll-sentinel" data-header-sentinel aria-hidden="true"></span>
   ${header(site, path)}
   <main id="main-content">
     ${page.body}
