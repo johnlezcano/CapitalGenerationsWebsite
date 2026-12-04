@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.12.0: Approved SEO copy and internal links
+
+- Updated five meta descriptions using the approved SEO document suggestions.
+- Updated the homepage title to include B2B sales outsourcing and SDR/AE teams.
+- Added natural service keyword wording within existing page copy.
+- Added contextual links across service pages, Education, Results, and About.
+- Replaced generic service card link labels with the service names.
+- Retained existing headings, layout, assets, scripts, integrations, and mobile performance improvements.
+- Rebuilt the complete website. See SEO-UPDATE.md for the full scope.
+
 ## 1.10.0: Homepage introduction video
 
 - Added the supplied 60-second video below the hero with an actual branded video frame as the thumbnail.

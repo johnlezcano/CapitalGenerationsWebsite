@@ -26,12 +26,12 @@ function homeHero(site) {
     <div class="home-hero__glow home-hero__glow--two" aria-hidden="true"></div>
     <div class="container home-hero__inner">
       <div class="home-hero__content reveal">
-        ${eyebrow('Your outsourced sales team', 'light')}
+        ${eyebrow('B2B sales outsourcing', 'light')}
         <h1>Build pipeline without building the entire team.</h1>
         <p>We hire the reps, train them, manage them, and make sure the work gets done. You get more qualified conversations without taking on another recruiting and management job.</p>
         <div class="button-row">
           ${primaryButton('Talk through your sales goals', site.bookingPath, { external: true, track: 'book_call_hero' })}
-          ${secondaryButton('See how it works', '/how-it-works', { className: 'button--on-dark' })}
+          ${secondaryButton('See how our sales teams work', '/how-it-works', { className: 'button--on-dark' })}
         </div>
         <div class="hero-proof">
           <span>${icon('check')}Reps dedicated to you</span>
@@ -96,10 +96,10 @@ function homePage(site) {
 
   return {
     path: '/',
-    title: 'Outsourced SDR & AE Teams | Capital Generations',
+    title: 'B2B Sales Outsourcing: SDR & AE Teams | Capital Generations',
     ogTitle: 'Build pipeline without building the entire team.',
     description:
-      'Capital Generations recruits, trains, manages, and reports on dedicated SDR and AE teams that create qualified pipeline for growing B2B companies.',
+      'Outsource your B2B sales team with Capital Generations. We recruit, train, and manage SDRs and AEs to build qualified pipeline and drive growth.',
     faqs,
     body: `${homeHero(site)}
     <section class="section intro-video-section" aria-labelledby="intro-video-title">
@@ -345,17 +345,17 @@ function sdrPage(site) {
   return {
     path: '/services/sdr-teams',
     title: 'Outsourced SDR Teams | Capital Generations',
-    description: 'Dedicated outsourced SDR teams for target research, human led prospecting, qualification, appointment setting, management, and transparent reporting.',
+    description: 'Build qualified pipeline with dedicated outsourced SDR teams. Capital Generations handles prospecting, lead qualification, appointment setting, and team management.',
     faqs,
     body: `${pageHero({
       eyebrowText: 'Outsourced SDR teams',
       title: 'Build qualified pipeline without building an internal SDR function.',
-      description: 'We hire the SDR, train them on your business, manage the daily work, and make sure the right accounts are getting real outreach.',
+      description: 'Our outsourced SDR services give you a dedicated rep trained on your business, with daily management and real outreach to the right accounts.',
       bullets: ['Phone, email, and LinkedIn outreach', 'Real conversations instead of call center scripts', 'A manager who coaches and holds accountable', 'Data support and reporting'],
       primaryHref: site.bookingPath,
       primaryLabel: 'Talk about your pipeline',
       secondaryHref: '/results',
-      secondaryLabel: 'See selected results',
+      secondaryLabel: 'See outsourced SDR results',
       visual: sdrVisual(),
       breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'SDR teams', href: '/services/sdr-teams' }],
     })}
@@ -363,7 +363,8 @@ function sdrPage(site) {
     <section class="section">
       <div class="container split-intro">
         <div>
-          ${sectionHeading({ eyebrowText: 'What the team handles', title: 'We do the work that keeps outbound moving.', description: 'Your sales leaders can stay focused on deals. We handle the lists, calls, follow up, coaching, and reporting.' })}
+          ${sectionHeading({ eyebrowText: 'What the team handles', title: 'We do the work that keeps outbound moving.', description: 'SDR outsourcing lets your sales leaders stay focused on deals. We handle the lists, calls, follow up, coaching, and reporting.' })}
+          <p>Need support after the meeting too? Our <a href="/services/full-sales-teams" style="text-decoration: underline;">full sales teams</a> connect SDR prospecting with AE follow through.</p>
         </div>
         <div class="capability-grid">
           ${featureCard({ iconName: 'target', title: 'ICP and account targeting', description: 'We turn your ideal customer into a clear list of accounts, segments, territories, and buyer roles.' })}
@@ -392,7 +393,7 @@ function sdrPage(site) {
 
     <section class="section comparison-section">
       <div class="container">
-        ${sectionHeading({ eyebrowText: 'Compared with building internally', title: 'Get the SDR without taking on the entire SDR department.', description: 'Hiring internally also means recruiting, ramp time, coaching, data, tools, performance management, and replacement. We take that work off your plate.' })}
+        ${sectionHeading({ eyebrowText: 'Compared with building internally', title: 'Get the SDR without taking on the entire SDR department.', description: 'Hiring internally also means recruiting, ramp time, coaching, data, tools, performance management, and replacement. As your SDR agency, we take that work off your plate.' })}
         <div class="comparison-table reveal" role="table" aria-label="Capital Generations compared with an internal SDR build">
           <div class="comparison-table__row comparison-table__head" role="row"><div role="columnheader">Requirement</div><div role="columnheader">Build internally</div><div role="columnheader">Capital Generations</div></div>
           <div class="comparison-table__row" role="row"><div role="cell">Recruiting and hiring</div><div role="cell">Owned by your team</div><div role="cell">Managed by CG</div></div>
@@ -455,12 +456,12 @@ function aePage(site) {
   return {
     path: '/services/ae-teams',
     title: 'Outsourced AE Teams | Capital Generations',
-    description: 'Add managed account executive capacity for discovery, demos, follow up, opportunity management, and sales process execution without another hiring cycle.',
+    description: 'Add outsourced account executives to your sales team. Capital Generations manages discovery, demos, follow up, and opportunities without another hiring cycle.',
     faqs,
     body: `${pageHero({
       eyebrowText: 'Outsourced AE teams',
       title: 'Add a seller who can keep good opportunities moving.',
-      description: 'We give qualified opportunities consistent ownership through discovery, demos, follow up, and the rest of your process. We manage the person and the work around them.',
+      description: 'Our outsourced account executives give qualified opportunities consistent ownership through discovery, demos, follow up, and the rest of your process. We manage the person and the work around them.',
       bullets: ['Works inside your sales process', 'Owns follow up and next steps', 'Supported by a manager and client success', 'Clear pipeline review'],
       primaryHref: site.bookingPath,
       primaryLabel: 'Talk through your pipeline',
@@ -473,7 +474,7 @@ function aePage(site) {
     <section class="section">
       <div class="container split-intro">
         <div>
-          ${sectionHeading({ eyebrowText: 'Where AE support fits', title: 'When good opportunities are waiting too long for attention.', description: 'An AE can step in when follow up is slow, ownership is unclear, or your current team simply has more opportunities than time.' })}
+          ${sectionHeading({ eyebrowText: 'Where AE support fits', title: 'When good opportunities are waiting too long for attention.', description: 'Our account executive services add dedicated capacity when follow up is slow, ownership is unclear, or your current team has more opportunities than time.' })}
           ${checkList(['Your Head of Sales is carrying too many opportunities', 'Qualified meetings are not receiving consistent follow up', 'A new market or segment needs dedicated coverage', 'Internal AEs need relief without a long recruiting cycle'])}
         </div>
         <div class="capability-grid capability-grid--two">
@@ -504,8 +505,9 @@ function aePage(site) {
       <div class="container team-support">
         <div class="team-support__visual reveal">${teamPodVisual()}</div>
         <div class="team-support__copy reveal">
-          ${sectionHeading({ eyebrowText: 'We stay involved', title: 'We do not place an AE and disappear.', description: 'We stay responsible for the person, the management, the communication with your team, and the visibility around the work.', tone: 'dark' })}
+          ${sectionHeading({ eyebrowText: 'We stay involved', title: 'We do not place an AE and disappear.', description: 'Sales outsourcing should include support around the seller. We stay responsible for the person, the management, the communication with your team, and the visibility around the work.', tone: 'dark' })}
           ${checkList(['Clear scope and stage ownership', 'Sales manager coaching and follow through', 'Client success communication with your team', 'A clear view of pipeline and activity'], 'check-list--light')}
+          <p>See <a href="/how-it-works" style="text-decoration: underline;">how our managed sales teams work</a>, from preparation and launch to coaching and reporting.</p>
         </div>
       </div>
     </section>
@@ -557,24 +559,24 @@ function fullSalesPage(site) {
   return {
     path: '/services/full-sales-teams',
     title: 'Outsourced Sales Teams | Capital Generations',
-    description: 'Connect dedicated SDR and AE capacity under one managed operating model for targeting, outreach, qualification, handoff, opportunity management, and reporting.',
+    description: 'Build a complete sales operation with outsourced SDR and AE teams. Capital Generations manages prospecting, qualification, handoffs, and opportunities.',
     faqs,
     body: `${pageHero({
       eyebrowText: 'Full outsourced sales teams',
       title: 'One team to create the conversation and keep it moving.',
-      description: 'We connect SDR and AE work so the target, handoff, follow up, and reporting stay clear from first contact onward.',
+      description: 'Full sales team outsourcing connects SDR and AE work so the target, handoff, follow up, and reporting stay clear from first contact onward.',
       bullets: ['SDR and AE support in one team', 'Clear rules for qualification and handoff', 'One manager and client success rhythm', 'Visibility from first touch onward'],
       primaryHref: site.bookingPath,
       primaryLabel: 'Map out your sales team',
       secondaryHref: '/how-it-works',
-      secondaryLabel: 'See how the team works',
+      secondaryLabel: 'See how our sales teams work',
       visual: fullTeamVisual(),
       breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Full sales teams', href: '/services/full-sales-teams' }],
     })}
 
     <section class="section">
       <div class="container">
-        ${sectionHeading({ eyebrowText: 'Close the gaps between roles', title: 'The handoff should not be where momentum dies.', description: 'We keep the SDR and AE working from the same definition of a good opportunity, with clear ownership and shared context.' })}
+        ${sectionHeading({ eyebrowText: 'Close the gaps between roles', title: 'The handoff should not be where momentum dies.', description: 'Our <a href="/services/sdr-teams" style="text-decoration: underline;">outsourced SDR teams</a> create qualified conversations, while our <a href="/services/ae-teams" style="text-decoration: underline;">outsourced AE teams</a> own the next steps. Both work from the same definition of a good opportunity, with clear ownership and shared context.' })}
         <div class="connected-grid">
           <article class="connected-card reveal"><div class="icon-box">${icon('target')}</div><span>01</span><h3>Target market design</h3><p>Define the accounts, segments, buyer roles, territories, and contact coverage that matter.</p></article>
           <article class="connected-card reveal"><div class="icon-box">${icon('phone')}</div><span>02</span><h3>Outbound engagement</h3><p>Start account aware conversations through phone, email, LinkedIn, and relevant follow up.</p></article>
@@ -588,8 +590,9 @@ function fullSalesPage(site) {
     <section class="section section--soft">
       <div class="container full-team-benefits">
         <div class="full-team-benefits__copy">
-          ${sectionHeading({ eyebrowText: 'Why connect the team', title: 'One team means fewer dropped balls.', description: 'Instead of juggling separate vendors, contractors, and internal processes, you get one managed workflow and one place to see what is happening.' })}
+          ${sectionHeading({ eyebrowText: 'Why connect the team', title: 'One team means fewer dropped balls.', description: 'Our B2B sales outsourcing model gives you a dedicated sales team as a service, with recruiting, training, management, and reporting included. You get one managed workflow and one place to see what is happening.' })}
           ${checkList(['Shared qualification standards', 'Faster, clearer SDR to AE handoffs', 'Consistent messaging across the buyer journey', 'One manager and client success cadence', 'Combined visibility into activity and outcomes'])}
+          <p>Explore our <a href="/results" style="text-decoration: underline;">outsourced sales results</a> for selected engagement examples and the metrics we track.</p>
         </div>
         <div class="system-card reveal">
           <div class="system-card__head"><span>Managed revenue pod</span><i>Active</i></div>
@@ -748,17 +751,17 @@ function educationPage(site) {
   return {
     path: '/industries/education',
     title: 'Education Sales Development | Capital Generations',
-    description: 'Managed education sales development for companies selling into K through 12, higher education, districts, schools, academic teams, IT, special education, and student services.',
+    description: 'Drive education sales growth with managed sales development teams. Capital Generations helps companies reach K through 12 schools, districts, and higher education institutions.',
     faqs,
     body: `${pageHero({
       eyebrowText: 'Education sales development',
       title: 'Reach the right education buyers without treating every school the same.',
-      description: 'We help education companies find the right accounts, understand the buying group, start professional conversations, and create meetings with real context.',
+      description: 'Our education sales teams help you find the right accounts, understand the buying group, start professional conversations, and create meetings with real context.',
       bullets: ['District, school, and higher education targeting', 'Messages built for the role', 'Real phone conversations', 'Experience with complex buying groups'],
       primaryHref: site.bookingPath,
       primaryLabel: 'Talk through your education market',
       secondaryHref: '/results',
-      secondaryLabel: 'See education outcomes',
+      secondaryLabel: 'See education sales results',
       visual: educationVisual(),
       breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/education' }, { label: 'Education', href: '/industries/education' }],
     })}
@@ -767,7 +770,7 @@ function educationPage(site) {
       <div class="container education-buyers">
         <div class="education-buyers__copy">
           ${sectionHeading({ eyebrowText: 'A multiple stakeholder market', title: 'There is rarely one person who makes the decision.', description: 'The right approach changes based on who owns the budget, the academic outcome, the technology, the operation, or the student experience.' })}
-          <p>We build the list and message around how your offer is actually bought, not around a generic file of school contacts.</p>
+          <p>Education sales outsourcing starts with how your offer is actually bought, not a generic file of school contacts. Our <a href="/services/sdr-teams" style="text-decoration: underline;">outsourced SDR teams</a> build the targeting and outreach around those buyers.</p>
         </div>
         <div class="buyer-cloud reveal" aria-label="Examples of education buyer roles">
           ${tag('Superintendent')}${tag('Assistant Superintendent')}${tag('Provost')}${tag('Academic Director')}${tag('Curriculum & Instruction')}${tag('Special Education')}${tag('Exceptional Learners')}${tag('IT leadership')}${tag('Finance & Grants')}${tag('Community Engagement')}${tag('Student Success')}${tag('Strategic Planning')}
@@ -794,7 +797,7 @@ function educationPage(site) {
           <article class="use-case-card reveal"><span>K through 12</span><h3>District and school outreach</h3><p>Reach central office leaders, school administrators, academic functions, technology, student services, and other defined buyers.</p></article>
           <article class="use-case-card reveal"><span>Private education</span><h3>School and multiple campus growth</h3><p>Target individual schools, ownership groups, networks, and relevant leaders with a segmented approach.</p></article>
           <article class="use-case-card reveal"><span>Higher education</span><h3>Institution and campus development</h3><p>Engage provost, academic, student success, technology, finance, and program stakeholders where relevant.</p></article>
-          <article class="use-case-card reveal"><span>EdTech & services</span><h3>New category or product adoption</h3><p>Build awareness and qualified conversations for technology, enrichment, student support, training, and service offerings.</p></article>
+          <article class="use-case-card reveal"><span>EdTech & services</span><h3>New category or product adoption</h3><p>For technology providers, EdTech sales outsourcing helps build awareness and qualified conversations. We also support enrichment, student support, training, and service offerings.</p></article>
         </div>
       </div>
     </section>
@@ -859,14 +862,14 @@ function resultsPage(site) {
       primaryHref: site.bookingPath,
       primaryLabel: 'Talk about the numbers that matter',
       secondaryHref: '/how-it-works',
-      secondaryLabel: 'See how the work runs',
+      secondaryLabel: 'See how our sales teams work',
       visual: resultsVisual(),
       breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Results', href: '/results' }],
     })}
 
     <section class="section results-overview">
       <div class="container">
-        ${sectionHeading({ eyebrowText: 'Selected outcomes', title: 'A few results from work we have done.', description: 'The companies are anonymous, but the numbers come from real engagements. They are examples, not promises.', align: 'center' })}
+        ${sectionHeading({ eyebrowText: 'Selected outcomes', title: 'A few results from work we have done.', description: 'These B2B sales results cover meeting production, sales pipeline growth, and market development. The companies are anonymous, but the numbers come from real engagements. They are examples, not promises.', align: 'center' })}
         <div class="metrics-grid metrics-grid--four">
           ${resultMetric({ value: '600%', label: 'increase in meetings held', detail: 'By month three in one education engagement.' })}
           ${resultMetric({ value: '3×', label: 'as many meetings as internal staff', detail: 'In a selected direct comparison engagement.' })}
@@ -883,25 +886,25 @@ function resultsPage(site) {
           <article class="case-study-card reveal">
             <div class="case-study-card__meta"><span>Education technology</span><i>SDR engagement</i></div>
             <h3>Increase qualified meeting production.</h3>
-            <p>A growing education technology company needed more consistent access to school and district buyers without placing the full recruiting and management load on internal sales leadership.</p>
+            <p>A growing education technology company needed more consistent access to school and district buyers through <a href="/services/sdr-teams" style="text-decoration: underline;">outsourced SDR teams</a>, without placing the full recruiting and management load on internal sales leadership.</p>
             <div class="case-study-card__outcomes"><div><strong>600%</strong><span>increase in meetings held by month three</span></div><div><strong>3×</strong><span>internal meeting output</span></div></div>
           </article>
           <article class="case-study-card reveal">
             <div class="case-study-card__meta"><span>STEM and enrichment</span><i>Scaled SDR team</i></div>
             <h3>Scale a successful education outbound motion.</h3>
-            <p>The program expanded from one SDR to a team of four serving school and district targets across multiple education offerings.</p>
+            <p>The <a href="/services/sdr-teams" style="text-decoration: underline;">managed SDR program</a> expanded from one SDR to a team of four serving school and district targets across multiple education offerings.</p>
             <div class="case-study-card__outcomes"><div><strong>200+</strong><span>meetings scheduled in H1 2023</span></div><div><strong>$3.5M</strong><span>pipeline generated in 2023</span></div></div>
           </article>
           <article class="case-study-card reveal">
             <div class="case-study-card__meta"><span>K through 12 services</span><i>Market development program</i></div>
             <h3>Open new private school opportunities.</h3>
-            <p>Capital Generations built outbound targeting around industries and geographies, helping the client reach multiple campus organizations during a critical school start growth period.</p>
+            <p>Our <a href="/industries/education" style="text-decoration: underline;">education sales development</a> work built outbound targeting around industries and geographies, helping the client reach multiple campus organizations during a critical school start growth period.</p>
             <div class="case-study-card__outcomes"><div><strong>250%</strong><span>private school growth during ramp period</span></div><div><strong>Multiple</strong><span>multiple campus clients added</span></div></div>
           </article>
           <article class="case-study-card reveal">
             <div class="case-study-card__meta"><span>B2B technology</span><i>Dedicated outbound partner</i></div>
             <h3>Create a reliable source of outbound opportunities.</h3>
-            <p>The program targeted technology stakeholders at large school districts and became a primary outbound lead source for the client’s internal sales staff.</p>
+            <p>The <a href="/industries/education" style="text-decoration: underline;">education outbound program</a> targeted technology stakeholders at large school districts and became a primary outbound lead source for the client’s internal sales staff.</p>
             <div class="case-study-card__outcomes"><div><strong>3:1</strong><span>meeting advantage over internal staff</span></div><div><strong>New</strong><span>market opportunities identified</span></div></div>
           </article>
         </div>
@@ -1075,8 +1078,8 @@ function aboutPage(site) {
           ${sectionHeading({ eyebrowText: 'Our point of view', title: 'Hiring a rep is easy to say. Keeping them productive is the hard part.', description: 'Someone still has to find the right person, train them, coach them, keep the data clean, review the calls, track the work, and step in when something is not working.' })}
         </div>
         <div class="about-story__copy reveal">
-          <p>That is the work we take on. You get a dedicated seller, and we handle the management and support required to keep the person productive and accountable.</p>
-          <p>We have especially strong experience in education and complex B2B sales, where the buyer group, timing, and quality of the conversation really matter.</p>
+          <p>That is the work we take on. Our <a href="/services" style="text-decoration: underline;">managed sales services</a> give you a dedicated seller, with the management and support required to keep the person productive and accountable.</p>
+          <p>We have especially strong experience in education and complex B2B sales, where the buyer group, timing, and quality of the conversation really matter. Our <a href="/results" style="text-decoration: underline;">client engagement results</a> show selected examples of that work.</p>
         </div>
       </div>
     </section>

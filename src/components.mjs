@@ -66,7 +66,7 @@ export function serviceCard({ iconName, eyebrowText, title, description, href, b
     <h3>${title}</h3>
     <p>${description}</p>
     ${bullets.length ? `<ul class="check-list check-list--compact">${bullets.map((item) => `<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>` : ''}
-    ${arrowLink('See how this team works', href)}
+    ${arrowLink(title, href)}
   </article>`;
 }
 
