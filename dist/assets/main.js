@@ -62,12 +62,14 @@
   });
 
   const revealNodes = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const isMobileServicesPage = () =>
+    body.dataset.pagePath === '/services' && window.matchMedia('(max-width: 760px)').matches;
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !isMobileServicesPage()) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            if (typeof entry.target.animate === 'function') {
+            if (!isMobileServicesPage() && typeof entry.target.animate === 'function') {
               entry.target.animate(
                 [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }],
                 { duration: 700, easing: 'ease-out' },

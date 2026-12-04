@@ -4916,6 +4916,15 @@ h3 {
 .intro-video [data-video-error] { margin-top: 12px; }
 @media (max-width: 560px) { .intro-video__play { padding: 12px 18px; font-size: 14px; gap: 8px; } }
 
+/* Services overview: lighter sticky header on phones and small tablets. */
+@media (max-width: 760px) {
+  body[data-page-path="/services"] .site-header {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Booking page: shared brand tokens and components. */
 .booking-hero { background: var(--blue-100, #e7f3fb); overflow: hidden; }
 .booking-blue-banner { display: block; width: 100%; height: auto; }
