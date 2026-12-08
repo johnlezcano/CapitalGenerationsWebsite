@@ -1,14 +1,18 @@
 # Capital Generations Website
 
-Version **1.12.0**. Complete replacement repository for the existing GitHub and Vercel website at https://www.capitalgenerations.com.
+Version **1.13.0**. Complete replacement repository for the existing GitHub and Vercel website at https://www.capitalgenerations.com.
 
-This is a static Node.js website. Build tools generate 12 pages plus a custom 404 page into `dist/`. There is no database or CMS. CSS optimization uses two build dependencies, installed with `npm ci`. No runtime dependency or new browser script was added in this release.
+This is a static Node.js website. Build tools generate 14 pages plus a custom 404 page into `dist/`. There is no database or CMS. CSS optimization uses two build dependencies, installed with `npm ci`. No runtime dependency or new browser script was added in this release.
 
 ## This release
 
-Applies the approved SEO document suggestions to five meta descriptions, the homepage title, service wording, and contextual internal links. See `SEO-UPDATE.md` for the complete list. Existing heading structure, design, and mobile performance improvements are retained.
+Creates a consolidated `/faq` page with 46 native expandable questions in six categories, including all 15 supplied questions. Removes the ten individual FAQ sections and their FAQ schema, replacing each with a contextual category link. All answers remain in the page HTML without requiring JavaScript.
 
-The full package includes all existing images, team portraits, the 60 second introduction video, booking banner, llms.txt, contact form, Google Analytics, navigation, and responsive styles. The LinkedIn Insights project is not part of this release.
+Creates `/video`, a dedicated watch page for the existing introduction video. The watch page and homepage include a visible native video element with the source and thumbnail in the initial HTML, no autoplay, and `preload="none"`. The homepage retains its custom play button when JavaScript is available, with native controls as the fallback. Shared VideoObject metadata uses the owner's estimated publication date of October 30, 2026, and the measured file duration of 58.944 seconds.
+
+Both new pages have titles, descriptions, canonical URLs, crawl permissions, internal links, and sitemap entries. The sitemap contains video metadata for the watch page. See `FAQ-VIDEO-UPDATE.md` for the full scope and post-deployment Search Console steps.
+
+All existing media, team profiles, branding, booking configuration, contact form, analytics, redirects, and prior SEO copy remain included. The LinkedIn Insights project is not part of this release. Google decides whether and when to index each page or video.
 
 ## Upload to the existing repository
 
@@ -35,6 +39,8 @@ The local server address is http://127.0.0.1:4173. Rebuild after source changes.
 ## Repository structure
 
 - `src/content.mjs`: page content and metadata
+- `src/faq.mjs`: consolidated FAQ content, categories, and accordion markup
+- `src/video.mjs`: shared video metadata and player markup
 - `src/components.mjs`: shared HTML components
 - `src/template.mjs`: document structure, navigation, footer, schema, and Google tag
 - `src/styles.css`: responsive styling
@@ -61,4 +67,4 @@ The build generates `/sitemap.xml` and `/robots.txt`, and copies `/llms.txt`. Th
 
 ## Performance retained
 
-The Services overview keeps its page specific inline CSS, mobile reveal and header treatment, and WebP logo. Other pages retain the optimized shared stylesheet. The video and booking iframe keep their existing loading behavior. This release adds text and internal links, with no new media, browser scripts, or external integrations.
+The Services overview keeps its page specific inline CSS, mobile reveal and header treatment, and WebP logo. Other pages retain the optimized shared stylesheet. The booking iframe retains its existing click-to-load behavior. Video players expose their source from the start while discouraging advance media download with `preload="none"`. No additional media, third-party scripts, or external integrations are added. The local server also recognizes WebP and MP4 MIME types and honors optional `--host` and `--port` arguments.

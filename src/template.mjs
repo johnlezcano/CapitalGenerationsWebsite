@@ -1,4 +1,5 @@
 import { icon, primaryButton } from './components.mjs';
+import { introVideo, videoSchema } from './video.mjs';
 
 function esc(value = '') {
   return String(value)
@@ -48,6 +49,7 @@ function header(site, currentPath) {
         ${navAnchor('Results', '/results', currentPath)}
         ${navAnchor('Education', '/industries/education', currentPath)}
         ${navAnchor('About', '/about', currentPath)}
+        ${navAnchor('FAQs', '/faq', currentPath)}
         <div class="site-nav__mobile-contact">
           ${navAnchor('Contact', '/contact', currentPath)}
         </div>
@@ -90,6 +92,8 @@ function footer(site) {
             <a href="/how-it-works">How it works</a>
             <a href="/results">Results</a>
             <a href="/about">About</a>
+            <a href="/faq">FAQs</a>
+            <a href="/video">Company video</a>
             <a href="/contact">Contact</a>
           </div>
         </div>
@@ -176,12 +180,20 @@ function webpageSchema(site, page) {
     about: { '@id': `${site.url}/#organization` },
   };
 
+  if (page.video) {
+    data.video = { '@id': `${site.url}${introVideo.path}#video` };
+    if (page.path === introVideo.path) data.mainEntity = data.video;
+  }
+
   if (page.faqs?.length) {
+    data.mainEntity = { '@id': `${pageUrl}#faq` };
     return [
       data,
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        url: pageUrl,
         mainEntity: page.faqs.map(({ question, answer }) => ({
           '@type': 'Question',
           name: question,
@@ -211,6 +223,7 @@ export function renderDocument({ site, page }) {
   const path = normalizePath(page.path);
   const canonical = `${site.url}${path === '/' ? '' : path}`;
   const schemas = [organizationSchema(site), websiteSchema(site), ...webpageSchema(site, { ...page, path })];
+  if (page.video) schemas.push(videoSchema(site));
   const searchVerification = site.searchConsoleVerification
     ? `<meta name="google-site-verification" content="${esc(site.searchConsoleVerification)}" />`
     : '<!-- Search Console is verified through DNS -->';

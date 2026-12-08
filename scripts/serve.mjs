@@ -5,7 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..', 'dist');
-const port = Number(process.env.PORT || 4173);
+function option(name, fallback) {
+  const index = process.argv.indexOf(name);
+  return index < 0 ? fallback : process.argv[index + 1];
+}
+const port = Number(option('--port', process.env.PORT || 4173));
+const host = option('--host', '127.0.0.1');
 
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -18,6 +23,8 @@ const mime = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
   '.webmanifest': 'application/manifest+json',
 };
 
@@ -72,6 +79,6 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
-server.listen(port, '127.0.0.1', () => {
-  console.log(`Capital Generations site: http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`Capital Generations site: http://${host}:${port}`);
 });

@@ -1,4 +1,4 @@
-COMPLETE WEBSITE UPDATE: VERSION 1.12.0
+COMPLETE WEBSITE UPDATE: VERSION 1.13.0
 
 1. Extract this ZIP into a separate folder on your computer.
 2. In GitHub Desktop, select your existing CapGen repository.
@@ -8,7 +8,7 @@ COMPLETE WEBSITE UPDATE: VERSION 1.12.0
    Copy the contents, not the ZIP and not an enclosing folder.
    package.json, package-lock.json, and vercel.json belong at the repository root.
 6. Return to GitHub Desktop and review the changes.
-7. Commit with a description such as "Update SEO copy and internal links".
+7. Commit with a description such as "Add consolidated FAQs and video watch page".
 8. Click Push origin. Vercel builds automatically from the connected branch.
 9. Wait until the deployment is Ready, then review the live pages.
 
@@ -17,4 +17,6 @@ No node_modules folder is included. Vercel installs dependencies during deployme
 Vercel build command: npm run build
 Vercel output directory: dist
 
-See SEO-UPDATE.md for this release's changes.
+See FAQ-VIDEO-UPDATE.md for this release's changes.
+After deployment, open /faq and /video, and test the homepage video.
+Follow the included Search Console steps to request a recrawl of the new pages.

@@ -1,3 +1,5 @@
+import { faqPage, faqLinkSection } from './faq.mjs';
+import { introVideo, introPlayer } from './video.mjs';
 import {
   arrowLink,
   checkList,
@@ -5,7 +7,6 @@ import {
   dashboardMock,
   eyebrow,
   managedTeamSystem,
-  faqItem,
   featureCard,
   icon,
   pageHero,
@@ -59,48 +60,14 @@ function homeHero(site) {
   </section>`;
 }
 
-function faqSection(title, description, faqs) {
-  return `<section class="section section--soft">
-    <div class="container two-column two-column--faq">
-      <div class="sticky-copy">
-        ${sectionHeading({ eyebrowText: 'Frequently asked', title, description })}
-      </div>
-      <div class="faq-list">${faqs.map(({ question, answer }) => faqItem(question, answer)).join('')}</div>
-    </div>
-  </section>`;
-}
-
 function homePage(site) {
-  const faqs = [
-    {
-      question: 'Is Capital Generations a staffing company or a lead generation agency?',
-      answer: 'We are not simply a staffing firm or a lead generation shop. We hire and manage dedicated sellers, then support them with training, client success, data, and reporting.',
-    },
-    {
-      question: 'Are the representatives dedicated to our company?',
-      answer: 'Yes. The rep works on your program and learns your market, message, goals, and process. Our managers, data team, and client success team stay involved so you are not managing the rep alone.',
-    },
-    {
-      question: 'Do you only work with education companies?',
-      answer: 'No. We work with growing B2B companies across industries. Education is one area where we have especially deep experience.',
-    },
-    {
-      question: 'How is outreach different from automated appointment setting?',
-      answer: 'We do not hand a rep a generic script and ask for volume. Calls and follow up are shaped around the account, buyer, market, and what happens in the conversation.',
-    },
-    {
-      question: 'What can we see in reporting?',
-      answer: 'You can see outreach activity, contact results, meetings, conversion trends, target market performance, and where we think the program should adjust.',
-    },
-  ];
-
   return {
     path: '/',
     title: 'B2B Sales Outsourcing: SDR & AE Teams | Capital Generations',
     ogTitle: 'Build pipeline without building the entire team.',
+    video: true,
     description:
       'Outsource your B2B sales team with Capital Generations. We recruit, train, and manage SDRs and AEs to build qualified pipeline and drive growth.',
-    faqs,
     body: `${homeHero(site)}
     <section class="section intro-video-section" aria-labelledby="intro-video-title">
       <div class="container">
@@ -108,14 +75,8 @@ function homePage(site) {
           <p class="eyebrow">Get to know CapGen</p>
           <h2 id="intro-video-title">Meet Capital Generations in 60 seconds.</h2>
         </div>
-        <div class="intro-video" data-intro-video>
-          <a class="intro-video__preview" data-video-play href="/assets/video/capital-generations-intro-v1.mp4" aria-label="Play the Capital Generations introduction, 60 seconds">
-            <img src="/assets/video/capital-generations-intro-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Capital Generations. A sales operation built around your goals." />
-            <span class="intro-video__play"><span aria-hidden="true">▶</span> Watch the video <small>1:00</small></span>
-          </a>
-          <video hidden data-intro-player preload="none" playsinline controls width="1280" height="720" aria-label="Capital Generations introduction"></video>
-          <p hidden data-video-error role="status">Unable to play? <a href="/assets/video/capital-generations-intro-v1.mp4">Open the video directly</a>.</p>
-        </div>
+        ${introPlayer({ homepage: true })}
+        <p class="video-watch-link"><a href="${introVideo.path}">Watch the Capital Generations introduction on its own page</a></p>
       </div>
     </section>
 
@@ -212,7 +173,7 @@ function homePage(site) {
       </div>
     </section>
 
-    ${faqSection('Questions before we talk?', 'Straight answers about how we work.', faqs)}
+    ${faqLinkSection('general')}
 
     ${ctaBand({
       title: 'Want to talk through your pipeline?',
@@ -225,30 +186,10 @@ function homePage(site) {
 }
 
 function servicesPage(site) {
-  const faqs = [
-    {
-      question: 'Can we start with one service and expand later?',
-      answer: 'Yes. You can start with the sales gap that matters most today and add more support later if the work and results justify it.',
-    },
-    {
-      question: 'Who manages the representatives?',
-      answer: 'We do. A sales manager coaches the rep and holds the work accountable. Client success and data support stay involved so your team is not left managing the details.',
-    },
-    {
-      question: 'Can Capital Generations work inside our existing tools?',
-      answer: 'Yes. We can work inside your CRM and workflow where it makes sense. We also use Outreach to run the work and Power BI to make the results visible.',
-    },
-    {
-      question: 'Are services limited to the United States?',
-      answer: 'Our main focus is B2B sales in the United States. We can also discuss broader coverage when the market and engagement call for it.',
-    },
-  ];
-
   return {
     path: '/services',
     title: 'Outsourced Sales Services | Capital Generations',
     description: 'Add managed SDR, AE, or full sales team capacity with recruiting, training, management, data support, client success, and reporting built in.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Outsourced sales services',
       title: 'Tell us where sales is getting stuck. We can add the team around it.',
@@ -299,7 +240,7 @@ function servicesPage(site) {
       </div>
     </section>
 
-    ${faqSection('Service questions', 'The team should fit your sales motion, not force you into a package.', faqs)}
+    ${faqLinkSection('general')}
 
     ${ctaBand({ title: 'Not sure where to start?', description: 'Tell us what is happening in your funnel. We will talk it through and suggest the most practical starting point.', primaryHref: site.bookingPath, primaryLabel: 'Talk through the options', secondaryLabel: 'Send us a note' })}`,
   };
@@ -319,34 +260,10 @@ function sdrVisual() {
 }
 
 function sdrPage(site) {
-  const faqs = [
-    {
-      question: 'Is outreach only by phone?',
-      answer: 'Phone is a core strength, but the team can also use email and LinkedIn based on the market, buyer, and conversation.',
-    },
-    {
-      question: 'Do SDRs use a fixed script?',
-      answer: 'We prepare the rep with a clear message and call framework, but we do not expect them to read a generic script. They need to listen and respond to the person on the other end.',
-    },
-    {
-      question: 'Who builds the target account and contact lists?',
-      answer: 'We handle the account and contact research, list maintenance, segmentation, and cleanup around the ideal customer profile we agree on together.',
-    },
-    {
-      question: 'What happens when an SDR is underperforming?',
-      answer: 'We coach the rep, review the calls and numbers, and take action when the work is not where it needs to be. We also handle replacement when necessary.',
-    },
-    {
-      question: 'How are meetings handled after they are booked?',
-      answer: 'The team books and confirms the meeting, records useful context, supports the handoff, and tracks what happens afterward.',
-    },
-  ];
-
   return {
     path: '/services/sdr-teams',
     title: 'Outsourced SDR Teams | Capital Generations',
     description: 'Build qualified pipeline with dedicated outsourced SDR teams. Capital Generations handles prospecting, lead qualification, appointment setting, and team management.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Outsourced SDR teams',
       title: 'Build qualified pipeline without building an internal SDR function.',
@@ -413,7 +330,7 @@ function sdrPage(site) {
       </div>
     </section>
 
-    ${faqSection('Outsourced SDR questions', 'Straight answers about what the team does and how we manage it.', faqs)}
+    ${faqLinkSection('sdr-teams')}
 
     ${ctaBand({ title: 'Want to see what an SDR team could look like for you?', description: 'Tell us who you sell to, how outbound works today, and where you need more help.', primaryHref: site.bookingPath, primaryLabel: 'Talk through your SDR needs', secondaryLabel: 'Send us a note' })}`,
   };
@@ -434,30 +351,10 @@ function aeVisual() {
 }
 
 function aePage(site) {
-  const faqs = [
-    {
-      question: 'What parts of the sales process can an outsourced AE support?',
-      answer: 'It can cover discovery, demos, follow up, opportunity management, CRM updates, pipeline movement, and close coordination. We agree on the exact scope before the work starts.',
-    },
-    {
-      question: 'Do we need an existing sales process?',
-      answer: 'A clear offer, target market, and basic sales process help. We can help organize the workflow, but the model works best when you have a real customer problem and some evidence that the market will buy.',
-    },
-    {
-      question: 'Can an AE work with our internal SDRs?',
-      answer: 'Yes. The AE can work with your internal SDRs or ours as long as everyone agrees on what qualifies, who owns the next step, and how the handoff is recorded.',
-    },
-    {
-      question: 'How is AE performance managed?',
-      answer: 'We agree on the stages, follow up expectations, opportunity reviews, and reporting, then our manager stays close to the work.',
-    },
-  ];
-
   return {
     path: '/services/ae-teams',
     title: 'Outsourced AE Teams | Capital Generations',
     description: 'Add outsourced account executives to your sales team. Capital Generations manages discovery, demos, follow up, and opportunities without another hiring cycle.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Outsourced AE teams',
       title: 'Add a seller who can keep good opportunities moving.',
@@ -512,7 +409,7 @@ function aePage(site) {
       </div>
     </section>
 
-    ${faqSection('Outsourced AE questions', 'We shape the role around your product, process, sales cycle, and team.', faqs)}
+    ${faqLinkSection('ae-teams')}
 
     ${ctaBand({ title: 'Have good opportunities but not enough follow through?', description: 'Tell us where deals are slowing down. We will talk through whether added AE support makes sense.', primaryHref: site.bookingPath, primaryLabel: 'Talk through your pipeline', secondaryLabel: 'Send us a note' })}`,
   };
@@ -537,30 +434,10 @@ function fullTeamVisual() {
 }
 
 function fullSalesPage(site) {
-  const faqs = [
-    {
-      question: 'Does a full sales team replace our Head of Sales?',
-      answer: 'No. Your commercial leadership still owns strategy, pricing, product decisions, and major deals. We add the people and management needed to get more of the sales work done.',
-    },
-    {
-      question: 'Can the team include both Capital Generations and internal sellers?',
-      answer: 'Yes. Internal and Capital Generations sellers can work together as long as everyone knows who owns each stage, what counts as qualified, and how the handoff works.',
-    },
-    {
-      question: 'How are SDR to AE handoffs handled?',
-      answer: 'We agree on what qualifies, what context the AE needs, who owns the follow up, how quickly it happens, and how the outcome is recorded.',
-    },
-    {
-      question: 'Is the full sales team model only for companies with no sales team?',
-      answer: 'No. It can help an early sales team, support a new market, add capacity around an existing team, or run a dedicated outbound motion while your leaders focus elsewhere.',
-    },
-  ];
-
   return {
     path: '/services/full-sales-teams',
     title: 'Outsourced Sales Teams | Capital Generations',
     description: 'Build a complete sales operation with outsourced SDR and AE teams. Capital Generations manages prospecting, qualification, handoffs, and opportunities.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Full outsourced sales teams',
       title: 'One team to create the conversation and keep it moving.',
@@ -620,7 +497,7 @@ function fullSalesPage(site) {
       </div>
     </section>
 
-    ${faqSection('Full sales team questions', 'The team works best when everyone is clear on ownership, process, and outcomes.', faqs)}
+    ${faqLinkSection('full-sales-teams')}
 
     ${ctaBand({ title: 'Need one team to own the handoffs?', description: 'Tell us how sales is set up today. We will help map the roles, ownership, and support you actually need.', primaryHref: site.bookingPath, primaryLabel: 'Map out the team', secondaryLabel: 'Send us a note' })}`,
   };
@@ -638,30 +515,10 @@ function processVisual() {
 }
 
 function howItWorksPage(site) {
-  const faqs = [
-    {
-      question: 'How quickly can a program launch?',
-      answer: 'It depends on the role, market, product, data, systems, and how ready the materials are. We give you a real launch plan after we understand the work instead of promising the same timeline to everyone.',
-    },
-    {
-      question: 'What does the client need to provide?',
-      answer: 'We need the product and market context, current sales materials, what you know about the customer, approved claims, access to the right systems, regular feedback, and clear ownership after a meeting is booked.',
-    },
-    {
-      question: 'How often do we review performance?',
-      answer: 'We set a regular review rhythm with you, and the live reporting gives both teams something concrete to discuss.',
-    },
-    {
-      question: 'Can targeting and messaging change after launch?',
-      answer: 'Yes. We listen to calls, look at who is answering, review meeting outcomes and conversion, and use your feedback to change the target or message when needed.',
-    },
-  ];
-
   return {
     path: '/how-it-works',
     title: 'How Our Managed Sales Teams Work | Capital Generations',
     description: 'See how Capital Generations aligns on ICP, builds the target market, deploys dedicated sales talent, runs human led outreach, and improves performance.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'How it works',
       title: 'We do not hand you a rep and disappear.',
@@ -711,7 +568,7 @@ function howItWorksPage(site) {
       </div>
     </section>
 
-    ${faqSection('Process questions', 'We build the launch and working rhythm around the role, market, and what your team is ready for.', faqs)}
+    ${faqLinkSection('general')}
 
     ${ctaBand({ title: 'Want to talk through how this would work for your team?', description: 'We will walk through your market, roles, tools, handoffs, and goals before suggesting a setup.', primaryHref: site.bookingPath, primaryLabel: 'Walk through it with us', secondaryLabel: 'Send us a note' })}`,
   };
@@ -729,30 +586,10 @@ function educationVisual() {
 }
 
 function educationPage(site) {
-  const faqs = [
-    {
-      question: 'Which education markets can Capital Generations support?',
-      answer: 'Our strongest experience includes K through 12 districts and schools, private school groups, higher education, education technology, student services, special education, enrichment, and related solutions.',
-    },
-    {
-      question: 'Which buyer roles can outreach target?',
-      answer: 'It depends on what you sell. The list can include superintendents, provosts, academic leaders, curriculum and instruction, special education, IT, finance and grants, community engagement, student success, and other relevant roles.',
-    },
-    {
-      question: 'Can the program target both district level and school level buyers?',
-      answer: 'Yes. We can separate district, school, campus, private school group, and higher education campaigns, then adjust the roles, message, timing, and qualification for each.',
-    },
-    {
-      question: 'How do you handle education seasonality?',
-      answer: 'We plan around budget cycles, school calendars, buying windows, and seasonal priorities, then shift the target and effort as the market changes.',
-    },
-  ];
-
   return {
     path: '/industries/education',
     title: 'Education Sales Development | Capital Generations',
     description: 'Drive education sales growth with managed sales development teams. Capital Generations helps companies reach K through 12 schools, districts, and higher education institutions.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Education sales development',
       title: 'Reach the right education buyers without treating every school the same.',
@@ -814,7 +651,7 @@ function educationPage(site) {
       </div>
     </section>
 
-    ${faqSection('Education sales questions', 'Straight answers about buyer roles, account structure, timing, and handoffs.', faqs)}
+    ${faqLinkSection('education')}
 
     ${ctaBand({ title: 'Trying to sell into schools, districts, or colleges?', description: 'Tell us what you sell and who you need to reach. We will talk through the market, timing, and team required.', primaryHref: site.bookingPath, primaryLabel: 'Talk through the market', secondaryLabel: 'Send us a note' })}`,
   };
@@ -830,30 +667,10 @@ function resultsVisual() {
 }
 
 function resultsPage(site) {
-  const faqs = [
-    {
-      question: 'Why are the case studies anonymized?',
-      answer: 'We are keeping client names and private campaign details off the public site. The results are real, but the companies remain anonymous.',
-    },
-    {
-      question: 'Are these results guaranteed?',
-      answer: 'No. Results depend on the offer, market, timing, sales cycle, target quality, internal follow up, and many other factors. These are examples from prior work, not promises.',
-    },
-    {
-      question: 'Which metrics are tracked?',
-      answer: 'We can track account coverage, outreach, conversations, qualified contacts, meetings scheduled and held, cancellations, missed meetings, conversion, market performance, and pipeline movement.',
-    },
-    {
-      question: 'Can reporting be tailored to our sales process?',
-      answer: 'Yes. We can shape the Power BI view around your market, meeting definitions, stages, and the outcomes your team actually uses.',
-    },
-  ];
-
   return {
     path: '/results',
     title: 'Outsourced Sales Results | Capital Generations',
     description: 'Review anonymized Capital Generations outcomes, including meeting growth, meeting volume, pipeline generated, market growth, and transparent dashboard reporting.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Results and reporting',
       title: 'You should be able to see what is working.',
@@ -921,7 +738,7 @@ function resultsPage(site) {
       </div>
     </section>
 
-    ${faqSection('Results and reporting questions', 'Reporting should make the next decision easier, not just add more charts.', faqs)}
+    ${faqLinkSection('reporting')}
 
     ${ctaBand({ title: 'What would a good result look like for your team?', description: 'Tell us what you are trying to change in the funnel. We will talk through what the team should own and what we would measure.', primaryHref: site.bookingPath, primaryLabel: 'Talk through your goals', secondaryLabel: 'Send us a note' })}`,
   };
@@ -1034,31 +851,11 @@ function teamSection() {
 }
 
 function aboutPage(site) {
-  const faqs = [
-    {
-      question: 'Where is Capital Generations based?',
-      answer: 'Capital Generations is based in New York and supports B2B sales programs with a strong focus on the United States.',
-    },
-    {
-      question: 'What type of company is the best fit?',
-      answer: 'The best fit is usually a growing B2B company, often under 100 employees, with a credible offer and a Head of Sales or commercial leader who needs more people doing the work.',
-    },
-    {
-      question: 'What is Capital Generations not?',
-      answer: 'We are not a low cost call center, a shared pool of generic appointment setters, a list broker, or a mass outreach tool. We provide managed sellers who are expected to represent the client professionally.',
-    },
-    {
-      question: 'Does Capital Generations work outside education?',
-      answer: 'Yes. Education is a major area of experience, but we also work with B2B companies in other markets where targeted outbound and managed sellers make sense.',
-    },
-  ];
-
   return {
     path: '/about',
     schemaType: 'AboutPage',
     title: 'About Capital Generations | Managed B2B Sales Teams',
     description: 'Meet the people behind Capital Generations, a New York based outsourced sales company providing dedicated SDR and AE capacity with recruiting, training, management, data, and reporting.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'About Capital Generations',
       title: 'We built Capital Generations to take the hard parts of building a sales team off your plate.',
@@ -1118,7 +915,7 @@ function aboutPage(site) {
       </div>
     </section>
 
-    ${faqSection('About the company', 'A few straight answers about fit, location, and how we work.', faqs)}
+    ${faqLinkSection('general')}
 
     ${ctaBand({ title: 'Want to see whether we would work well together?', description: 'Tell us what your team needs. We will have a straightforward conversation about fit.', primaryHref: site.bookingPath, primaryLabel: 'Have a real conversation', secondaryLabel: 'Send us a note' })}`,
   };
@@ -1126,26 +923,10 @@ function aboutPage(site) {
 
 function contactPage(site) {
   const formEndpoint = site.formspreeEndpoint || '';
-  const faqs = [
-    {
-      question: 'What should I bring to the first conversation?',
-      answer: 'You do not need a perfect brief. Be ready to talk about what you sell, who you need to reach, how the team works today, and where sales is getting stuck.',
-    },
-    {
-      question: 'Is the first conversation a sales demo?',
-      answer: 'No. It is a working conversation about the sales problem and whether an SDR, AE, or connected team would actually help.',
-    },
-    {
-      question: 'Can I contact Capital Generations without booking a call?',
-      answer: `Yes. Email ${site.email}, call ${site.phoneDisplay}, send a WhatsApp message, or use the contact form.`,
-    },
-  ];
-
   return {
     path: '/contact',
     title: 'Book a Sales Strategy Call | Capital Generations',
     description: 'Book a conversation with Capital Generations about managed outsourced SDR teams, AE teams, education sales development, and qualified pipeline growth.',
-    faqs,
     body: `${pageHero({
       eyebrowText: 'Start a conversation',
       title: 'Tell us what you are trying to build.',
@@ -1218,7 +999,7 @@ function contactPage(site) {
       </div>
     </section>
 
-    ${faqSection('Before the first call', 'You do not need a polished brief. Just tell us what is happening.', faqs)}`,
+    ${faqLinkSection('general')}`,
   };
 }
 
@@ -1262,6 +1043,8 @@ export function buildPages(site) {
     contactPage(site),
     privacyPage(site),
     bookingPage(site),
+    faqPage(site),
+    videoPage(site),
   ];
 }
 
@@ -1307,5 +1090,29 @@ function bookingPage(site) {
       <p>During our conversation, we’ll learn more about your sales goals, answer your questions, and discuss whether Capital Generations is the right fit for your needs.</p>
       ${arrowLink('Prefer to send us a note?', '/contact')}
     </div></section>`,
+  };
+}
+
+function videoPage(site) {
+  return {
+    path: introVideo.path,
+    title: 'Meet Capital Generations | Company Introduction Video',
+    description: introVideo.description,
+    video: true,
+    body: `<section class="section video-watch">
+      <div class="container video-watch__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a><span>/</span></li><li><span aria-current="page">Company video</span></li></ol></nav>
+        ${eyebrow('Meet Capital Generations')}
+        <h1>A sales team built around your goals.</h1>
+        <p class="video-watch__lead">Get to know Capital Generations and our managed sales team approach in about a minute.</p>
+        ${introPlayer()}
+        <div class="video-watch__context">
+          <h2>More than a rep.</h2>
+          <p>We hire, train, and manage dedicated sellers, with sales management, client success, data, and reporting around the work. Explore the team model that fits your sales goals.</p>
+          <div class="video-watch__links"><a href="/services">Explore our sales services</a><a href="/how-it-works">See how our teams work</a><a href="/faq">Read the FAQs</a></div>
+        </div>
+      </div>
+    </section>
+    ${ctaBand({ title: 'Want to talk through your sales goals?', description: 'Tell us what you sell, who you need to reach, and where you need more support.', primaryHref: site.bookingPath, primaryLabel: 'Talk with our team', secondaryLabel: 'Send us a note' })}`,
   };
 }

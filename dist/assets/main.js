@@ -179,21 +179,29 @@
     });
   }
 
-  const videoPreview = document.querySelector('[data-video-play]');
   const introPlayer = document.querySelector('[data-intro-player]');
-  if (videoPreview && introPlayer) {
+  if (introPlayer) {
+    const videoPreview = document.querySelector('[data-video-play]');
     const videoError = document.querySelector('[data-video-error]');
-    introPlayer.addEventListener('error', () => { if (videoError) videoError.hidden = false; });
-    videoPreview.addEventListener('click', (event) => {
-      event.preventDefault();
-      introPlayer.src = videoPreview.getAttribute('href');
-      videoPreview.hidden = true;
-      introPlayer.hidden = false;
-      introPlayer.focus();
-      const playback = introPlayer.play();
-      if (playback) playback.catch(() => { if (videoError) videoError.hidden = false; });
+    const hidePreview = () => { if (videoPreview) videoPreview.hidden = true; };
+    if (videoPreview) {
+      videoPreview.hidden = false;
+      videoPreview.addEventListener('click', () => {
+        hidePreview();
+        introPlayer.focus();
+        const playback = introPlayer.play();
+        if (playback) playback.catch(() => { if (videoError) videoError.hidden = false; });
+      });
+    }
+    introPlayer.addEventListener('error', () => {
+      hidePreview();
+      if (videoError) videoError.hidden = false;
     });
-    introPlayer.addEventListener('play', () => trackEvent('intro_video_play', { page_path: window.location.pathname }));
+    introPlayer.addEventListener('play', () => {
+      hidePreview();
+      if (videoError) videoError.hidden = true;
+      trackEvent('intro_video_play', { page_path: window.location.pathname });
+    });
     introPlayer.addEventListener('ended', () => trackEvent('intro_video_complete', { page_path: window.location.pathname }));
   }
 })();

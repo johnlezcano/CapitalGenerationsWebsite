@@ -4959,3 +4959,53 @@ h3 {
  .booking-embed-trigger, .booking-calendar { display: none; }
  .booking-mobile-link { display: inline-flex; }
 }
+
+/* Consolidated FAQs: native details keep all answers in the HTML. */
+.faq-hero { padding-block: clamp(40px, 6vw, 76px); }
+.faq-hero h1 { max-width: 850px; font-size: clamp(2.2rem, 4.7vw, 3.6rem); }
+.faq-hero > .container > p:last-child { max-width: 720px; margin-top: 24px; color: rgba(255,255,255,.8); font-size: 1.12rem; }
+.faq-directory__inner { max-width: 1030px; }
+.faq-topic-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+.faq-topic-nav a { display: inline-flex; max-width: 100%; align-items: center; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); color: var(--blue-700); font-size: 1rem; font-weight: 650; }
+.faq-topic-nav a:hover, .faq-topic-nav a:focus-visible { border-color: var(--blue-600); background: #e7f3fb; }
+.faq-topic { margin-bottom: 64px; scroll-margin-top: calc(var(--header-height) + 28px); }
+.faq-topic:last-child { margin-bottom: 0; }
+.faq-topic__heading { margin-bottom: 24px; }
+.faq-topic__heading h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.faq-topic__heading p { margin-top: 12px; color: var(--ink-soft); }
+.faq-toggle { flex: 0 0 22px; width: 22px; height: 22px; color: var(--blue-600); }
+.faq-item[open] .faq-toggle__vertical { display: none; }
+.faq-item[open] { border-color: #a9cde4; }
+.faq-item summary:focus-visible { outline: 3px solid var(--blue-600); outline-offset: -4px; }
+.faq-related { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 20px; font-size: 1rem; }
+.faq-related span { color: var(--ink-soft); }
+.faq-related a, .faq-referral a { color: var(--blue-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.faq-referral__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; }
+.faq-referral p { margin: 0; }
+
+/* Video remains visible and discoverable before any click. */
+.intro-video__stage { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #071a33; box-shadow: 0 16px 48px rgba(7,26,51,.12); }
+.intro-video__stage video { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.intro-video__stage .intro-video__preview { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0; cursor: pointer; box-shadow: none; }
+.video-fallback, .video-watch-link { margin-top: 16px; font-size: 1rem; color: var(--ink-soft); }
+.video-watch-link { text-align: center; }
+.video-fallback a, .video-watch-link a, .video-watch__links a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 3px; }
+.video-watch { padding-top: 32px; }
+.video-watch__inner { max-width: 1030px; }
+.video-watch h1 { max-width: 900px; font-size: clamp(2rem, 4.3vw, 3.2rem); }
+.video-watch__lead { margin: 18px 0 28px; color: var(--ink-soft); font-size: 1.08rem; }
+.video-watch__context { max-width: 820px; margin: 42px auto 0; }
+.video-watch__context h2 { font-size: 1.65rem; margin-bottom: 16px; }
+.video-watch__context p { color: var(--ink-soft); }
+.video-watch__links { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .site-nav { gap: 18px; }
+  .site-header__inner { gap: 20px; }
+}
+@media (max-width: 560px) {
+  .faq-topic-nav { gap: 10px; margin-bottom: 38px; }
+  .faq-topic-nav a { padding: 10px 12px; }
+  .faq-topic { margin-bottom: 42px; }
+  .faq-referral__inner { align-items: flex-start; flex-direction: column; }
+  .video-watch { padding-top: 22px; }
+}

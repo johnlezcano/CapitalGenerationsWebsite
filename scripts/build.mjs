@@ -6,6 +6,7 @@ import { buildPages } from '../src/content.mjs';
 import { renderDocument } from '../src/template.mjs';
 import { ctaBand, eyebrow, primaryButton, secondaryButton } from '../src/components.mjs';
 import { minifyCss, servicesStyles } from './styles.mjs';
+import { introVideo } from '../src/video.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -60,11 +61,14 @@ async function build() {
   await writeFile(path.join(dist, '404.html'), renderDocument({ site, page: notFoundPage }), 'utf8');
 
   const now = new Date().toISOString().slice(0, 10);
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${pages
     .map((page) => {
       const url = `${site.url}${page.path === '/' ? '' : page.path}`;
       const priority = page.path === '/' ? '1.0' : page.path === '/contact' ? '0.9' : '0.8';
-      return `  <url>\n    <loc>${xmlEscape(url)}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+      const videoEntry = page.path === introVideo.path
+        ? `\n    <video:video>\n      <video:thumbnail_loc>${xmlEscape(`${site.url}${introVideo.poster}`)}</video:thumbnail_loc>\n      <video:title>${xmlEscape(introVideo.name)}</video:title>\n      <video:description>${xmlEscape(introVideo.description)}</video:description>\n      <video:content_loc>${xmlEscape(`${site.url}${introVideo.src}`)}</video:content_loc>\n      <video:duration>${introVideo.durationSeconds}</video:duration>\n      <video:publication_date>${introVideo.uploadDate}</video:publication_date>\n    </video:video>`
+        : '';
+      return `  <url>\n    <loc>${xmlEscape(url)}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>${videoEntry}\n  </url>`;
     })
     .join('\n')}\n</urlset>\n`;
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');

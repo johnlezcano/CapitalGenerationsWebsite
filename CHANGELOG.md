@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.13.0: Consolidated FAQs and video indexing preparation
+
+- Added /faq with 46 native accordion questions across six categories.
+- Included all 15 supplied questions and retained useful existing answers, merging overlaps.
+- Replaced ten individual FAQ sections with contextual links to the central page.
+- Removed FAQ structured data from the other pages and aligned it with the central FAQ content.
+- Added FAQ navigation, footer links, and sitemap coverage.
+- Added /video as a dedicated watch page for the existing introduction.
+- Made native video sources and thumbnails available without clicking, with no autoplay and preload none.
+- Added shared VideoObject metadata and a video sitemap entry.
+- Retained the homepage play appearance, original media, booking configuration, contact integrations, analytics, and performance improvements.
+- Updated the local preview server to recognize video/image MIME types and optional host/port arguments.
+
+
 ## 1.12.0: Approved SEO copy and internal links
 
 - Updated five meta descriptions using the approved SEO document suggestions.
