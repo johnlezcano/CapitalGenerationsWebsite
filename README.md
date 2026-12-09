@@ -1,30 +1,28 @@
 # Capital Generations Website
 
-Version **1.14.0**. Complete replacement repository for the existing GitHub and Vercel website at https://www.capitalgenerations.com.
+Version **1.15.0**. Complete replacement repository for the existing GitHub and Vercel website at https://www.capitalgenerations.com.
 
-This is a static Node.js website. Build tools generate 14 pages plus a custom 404 page into `dist/`. There is no database or CMS. CSS optimization uses the same two build dependencies, installed with `npm ci`. No runtime dependency or additional browser script is introduced.
+This static Node.js website generates 14 pages plus a custom 404 into dist. The same two build dependencies are installed with npm ci. No new dependency or browser script is introduced.
 
 ## This release
 
-Updates company structured data to Organization, removes the numeric foundingDate without inventing a complete date, and adds four Service entities with provider references. Adds BreadcrumbList markup to the 11 pages that have visible breadcrumbs. Visible and structured breadcrumbs use the same definitions, with Education simplified to Home > Education.
+- Reduces standard section padding by roughly 25 to 30 percent and adjusts hero minimum heights to avoid retaining excess blank space.
+- Makes all ten FAQ reminder strips compact, with 12px above and below their content.
+- Corrects Nicole Ortega's portrait framing inside the existing card using a targeted CSS crop. Original photographs are unchanged.
+- Preserves the dedicated FAQ page's HTML, layout, all 46 questions and answers, categories, and accordion controls.
+- Preserves structured data, prior SEO changes, original media, colors, content, integrations, analytics, booking setup, and the mobile Services optimizations.
 
-Removes the extra homepage link beneath the video, shows the direct video link only after a playback failure, and reduces bottom padding specifically on the homepage video section. The dedicated watch page, footer link, native player, original video, poster, and video sitemap record remain.
-
-The dedicated FAQ page is retained with all 46 questions in the same six categories. Questions, answers, accordion controls, category links, and FAQ structured data are unchanged.
-
-See `SCHEMA-AND-VIDEO-UPDATE.md` for exact changes, verification results, validator limitations, and the live checks after deployment. Google Rich Results Test code tests returned valid items without critical errors on the seven tested pages. Schema.org Validator was blocked by an unusual-traffic CAPTCHA, so a pass from that tool is not claimed.
-
-All original media, branding, service content and metadata, team profiles, contact integrations, booking setup, analytics, redirects, and mobile Services performance work remain. The LinkedIn Insights project is not part of this release. Structured data does not guarantee indexing, rankings, rich results, or AI citations.
+See SPACING-PHOTO-UPDATE.md for exact changes, verification, limits, and the post-deployment review. The previous structured data and video release is documented in SCHEMA-AND-VIDEO-UPDATE.md. No FAQ content expansion or LinkedIn Insights feature is included.
 
 ## Upload to the existing repository
 
-Follow `UPLOAD-TO-GITHUB.txt`. Extract the ZIP, then copy its contents into the local repository shown by GitHub Desktop, replacing matching files. Commit and Push origin to the branch connected to Vercel. The archive has no extra parent folder.
+Follow UPLOAD-TO-GITHUB.txt. Extract the ZIP and copy all its contents into the local repository shown by GitHub Desktop, replacing matching files. Commit and Push origin to the branch connected to Vercel. There is no extra parent folder in the archive.
 
-Vercel settings:
+Vercel settings remain:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Clean URLs and legacy redirects: retained in `vercel.json`
+- Build command: npm run build
+- Output directory: dist
+- Clean URLs and legacy redirects: retained in vercel.json
 
 ## Local use
 
@@ -36,18 +34,20 @@ npm run validate
 npm start
 ```
 
-The local server address is http://127.0.0.1:4173. Rebuild after source changes. `npm run validate` rebuilds and checks output files, integrations, metadata, heading counts, internal references, approved public copy, and team profiles.
+Local server: http://127.0.0.1:4173. Rebuild after changing source. Validation checks generated output, required integrations, metadata, heading counts, internal references, approved copy, and team profiles.
 
 ## Repository structure
 
-- `src/content.mjs`: page content and metadata
-- `src/schema.mjs`: Service markup and shared visible/structured breadcrumb definitions
-- `src/faq.mjs`: consolidated FAQ content, categories, and accordion markup
-- `src/video.mjs`: shared video metadata and player markup
-- `src/components.mjs`: shared HTML components
-- `src/template.mjs`: document structure, navigation, footer, schema, and Google tag
-- `src/styles.css`: responsive styling
-- `src/main.js`: browser interactions and event tracking
-- `public/`: all source media and static assets, including `public/llms.txt`
-- `scripts/`: build, CSS optimization, validation, and local server
-- `dist/`: complete generated website
+- src/content.mjs: page content and metadata
+- src/schema.mjs: services and shared visible/structured breadcrumb definitions
+- src/faq.mjs: dedicated FAQ content, categories, and accordions
+- src/video.mjs: shared video metadata and native players
+- src/components.mjs: shared HTML components
+- src/template.mjs: document structure, navigation, footer, schema, and Google tag
+- src/styles.css: responsive styling and targeted spacing/photo overrides
+- src/main.js: existing browser interactions and event tracking
+- public/: all source media and static assets, including llms.txt
+- scripts/: build, CSS optimization, validation, and local server
+- dist/: complete generated website
+
+Build and preservation checks passed. A fresh interactive browser visual check was not available in this turn and is not claimed. Production deployment and live validation follow upload.

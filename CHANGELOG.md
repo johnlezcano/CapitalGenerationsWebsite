@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.15.0: Compact spacing and Nicole portrait framing
+
+- Reduced standard section padding by about 25 to 30 percent on desktop and mobile.
+- Reduced hero minimum heights to avoid preserving excess empty space.
+- Reduced all ten FAQ reminder strips to 12px top and bottom padding.
+- Applied a targeted bottom-anchored CSS crop to Nicole's portrait and preserved her hover framing.
+- Kept all original photos, the six-person team grid, and existing content.
+- Preserved the dedicated FAQ page, 46 answers, categories, controls, and layout.
+- Retained all structured data, integrations, configuration, video behavior, and mobile Services optimizations.
+- Added SPACING-PHOTO-UPDATE.md with verification scope and deployment review steps.
+
 ## 1.14.0: Structured data and homepage video cleanup
 
 - Replaced ProfessionalService with Organization and omitted the numeric foundingDate.

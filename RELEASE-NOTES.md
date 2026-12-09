@@ -1,15 +1,16 @@
-# Capital Generations Website 1.14.0
+# Capital Generations Website 1.15.0
 
-Complete replacement package based on approved version 1.13.0. Includes all source, original public assets, and generated dist files.
+Complete replacement build based on approved version 1.14.0. All source files, original public assets, and generated dist files are included.
 
-- Organization replaces deprecated ProfessionalService. Numeric foundingDate omitted; visible Established 2020 retained.
-- Four Service entities reference the same CapGen provider and their matching WebPages.
-- Eleven BreadcrumbList entities match visible navigation, with Education simplified to Home > Education.
-- Dedicated FAQ page retained: the same 46 questions, answers, six categories, accordion controls, and matching FAQ data.
-- Extra homepage video link removed; direct file fallback shown only after a playback failure.
-- Homepage video bottom padding reduced to 24px to 40px. Dedicated watch page, footer link, media, and video sitemap retained.
-- Existing integrations, analytics, service content, assets, colors, and mobile Services optimizations retained.
+- Tighter section padding throughout the site, about 25 to 30 percent less for standard sections.
+- Reduced hero minimum heights so excess blank space does not remain after padding changes.
+- Minimal FAQ reminder strips: 12px padding above and below, with a 6px mobile row gap.
+- Nicole's portrait reframed higher with a targeted CSS crop, preserving the original photo and card dimensions.
+- Dedicated FAQ page, its layout, 46 questions and answers, categories, and accordion behavior retained.
+- Existing schema, content, assets, colors, navigation, analytics, contact integrations, booking flow, video setup, and Services mobile performance work retained.
 
-Build and local checks passed. Seven Google Rich Results Test CODE tests returned valid items without critical errors. Optional address and video timestamp warnings remain because missing facts were not invented. Schema.org Validator was blocked by an unusual-traffic CAPTCHA, so its validation remains pending. Live validation follows deployment.
+npm run validate passed for 15 HTML files and 62 generated files. Output comparisons confirmed unchanged JSON-LD on every page, identical dedicated FAQ HTML, and unchanged public media and integration configuration. Generated Services CSS retains the compact responsive rules.
 
-See SCHEMA-AND-VIDEO-UPDATE.md for exact changes, test links, verification scope, limitations, and the deployment checklist. Upload instructions are in UPLOAD-TO-GITHUB.txt.
+No interactive browser visual check or new external schema test is claimed for this release. The prior schema test results and warnings are documented in SCHEMA-AND-VIDEO-UPDATE.md. Live review remains pending deployment.
+
+See SPACING-PHOTO-UPDATE.md for details and UPLOAD-TO-GITHUB.txt for installation.

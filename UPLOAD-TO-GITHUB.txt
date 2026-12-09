@@ -1,4 +1,4 @@
-COMPLETE WEBSITE UPDATE: VERSION 1.14.0
+COMPLETE WEBSITE UPDATE: VERSION 1.15.0
 
 1. Extract this ZIP into a separate folder on your computer.
 2. In GitHub Desktop, select your existing CapGen repository.
@@ -9,10 +9,10 @@ COMPLETE WEBSITE UPDATE: VERSION 1.14.0
    package.json, package-lock.json, and vercel.json belong at the repository root.
    Keep your repository's existing .git folder.
 6. Return to GitHub Desktop and review the changes.
-7. Commit with a description such as "Update structured data and clean up homepage video".
+7. Commit with a description such as "Tighten section spacing and align Nicole portrait".
 8. Click Push origin. Vercel builds automatically from the connected branch.
-9. Wait until the deployment is Ready, then review the live pages.
-10. Let this chat know the deployment is live so the live structured data can be checked again.
+9. Wait until the deployment is Ready, then review the live site on desktop and mobile.
+10. Let this chat know the deployment is live if you want the live files checked again.
 
 This is the COMPLETE repository, including source, public assets, and generated dist.
 No node_modules folder is included. Vercel installs dependencies during deployment.
@@ -20,5 +20,6 @@ No old repository files need to be deleted for this release.
 Vercel build command: npm run build
 Vercel output directory: dist
 
-See SCHEMA-AND-VIDEO-UPDATE.md for the changes, test results, optional warnings,
-and the live verification checklist. The FAQ page stays as one dedicated page.
+The dedicated FAQ page stays unchanged. This release changes section spacing,
+the small FAQ reminder strips on other pages, and Nicole's displayed photo crop.
+See SPACING-PHOTO-UPDATE.md for full details and verification limits.

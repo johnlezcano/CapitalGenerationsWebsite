@@ -5008,3 +5008,86 @@ h3 {
   .faq-referral__inner { align-items: flex-start; flex-direction: column; }
   .video-watch { padding-top: 22px; }
 }
+
+/* Compact section rhythm. Preserve the dedicated FAQ page's approved layout. */
+body:not([data-page-path="/faq"]) .section {
+  padding: clamp(56px, 6.6vw, 96px) 0;
+}
+
+body:not([data-page-path="/faq"]) .section--tight {
+  padding: clamp(36px, 4.4vw, 60px) 0;
+}
+
+body:not([data-page-path="/faq"]) .home-hero {
+  min-height: min(640px, calc(100svh - var(--header-height)));
+  padding-top: clamp(54px, 6vw, 80px);
+  padding-bottom: clamp(60px, 6.6vw, 96px);
+}
+
+body:not([data-page-path="/faq"]) .page-hero {
+  min-height: 480px;
+  padding-top: clamp(48px, 5.2vw, 74px);
+  padding-bottom: clamp(58px, 6vw, 84px);
+}
+
+body:not([data-page-path="/faq"]) .legal-hero {
+  padding: 72px 0 66px;
+}
+
+/* Keep the video-specific spacing from the previous release. */
+body:not([data-page-path="/faq"]) .intro-video-section {
+  padding-bottom: clamp(24px, 3vw, 40px);
+}
+
+body:not([data-page-path="/faq"]) .video-watch {
+  padding-top: 32px;
+}
+
+@media (max-width: 760px) {
+  body:not([data-page-path="/faq"]) .section {
+    padding: 52px 0;
+  }
+
+  body:not([data-page-path="/faq"]) .section--tight {
+    padding: 36px 0;
+  }
+
+  body:not([data-page-path="/faq"]) .home-hero,
+  body:not([data-page-path="/faq"]) .page-hero {
+    min-height: auto;
+    padding: 52px 0;
+  }
+
+  body:not([data-page-path="/faq"]) .intro-video-section {
+    padding-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  body:not([data-page-path="/faq"]) .video-watch {
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  body:not([data-page-path="/faq"]) .video-watch {
+    padding-top: 22px;
+  }
+}
+
+/* A small reminder link, not a full content section. */
+body .section.faq-referral {
+  padding: 12px 0;
+}
+
+.faq-referral__inner {
+  row-gap: 6px;
+}
+
+/* Crop excess headroom in Nicole's card without altering her source photos. */
+.team-profile-card__media--nicole img {
+  transform-origin: center bottom;
+  transform: scale(1.2);
+}
+
+.team-profile-card:hover .team-profile-card__media--nicole img {
+  transform: scale(1.222);
+}

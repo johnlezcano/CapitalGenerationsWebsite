@@ -757,7 +757,7 @@ function aboutVisual() {
 
 function teamPhoto({ slug, name, role, bio }) {
   return `<article class="team-profile-card reveal">
-    <div class="team-profile-card__media">
+    <div class="team-profile-card__media${slug === 'nicole' ? ' team-profile-card__media--nicole' : ''}">
       <img
         src="/assets/team/${slug}-640.webp"
         srcset="/assets/team/${slug}-320.webp 320w, /assets/team/${slug}-640.webp 640w"
