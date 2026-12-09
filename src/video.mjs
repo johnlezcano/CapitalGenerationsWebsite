@@ -43,7 +43,6 @@ export function introPlayer({ homepage = false } = {}) {
         <span class="intro-video__play"><span aria-hidden="true">▶</span> Watch the video <small>1:00</small></span>
       </button>` : ''}
     </div>
-    <p class="video-fallback">Having trouble playing? <a href="${introVideo.src}">Open the video directly</a>.</p>
-    <p hidden data-video-error role="status">The video could not play here. Use the direct video link above.</p>
+    <p class="video-fallback" hidden data-video-error role="status">The video could not play here. <a href="${introVideo.src}">Open the video directly</a>.</p>
   </div>`;
 }

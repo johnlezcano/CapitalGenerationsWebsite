@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.14.0: Structured data and homepage video cleanup
+
+- Replaced ProfessionalService with Organization and omitted the numeric foundingDate.
+- Added four Service entities with stable provider and WebPage references.
+- Added 11 BreadcrumbList entities using shared visible/schema breadcrumb definitions.
+- Simplified Education breadcrumbs to Home > Education.
+- Kept the dedicated FAQ page, all 46 answers, categories, and FAQ data unchanged.
+- Removed the extra homepage watch-page paragraph and made the direct fallback error-only.
+- Reduced homepage video bottom spacing without changing other sections.
+- Retained media, integrations, analytics, configuration, mobile Services performance work, and /video discovery.
+- Added the validation results and post-deployment checklist in SCHEMA-AND-VIDEO-UPDATE.md.
+
 ## 1.13.0: Consolidated FAQs and video indexing preparation
 
 - Added /faq with 46 native accordion questions across six categories.

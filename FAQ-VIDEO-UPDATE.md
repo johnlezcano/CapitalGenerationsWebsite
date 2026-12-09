@@ -1,5 +1,7 @@
 # FAQ and video update: version 1.13.0
 
+Historical release notes. Version 1.14.0 retains the dedicated FAQ and video pages but changes the homepage links, fallback visibility, spacing, and schema as documented in SCHEMA-AND-VIDEO-UPDATE.md.
+
 Complete replacement build based on CapitalGenerations-Full-Website-SEO-Update.zip. Source, original assets, and generated deployment files are included at the archive root.
 
 ## Consolidated FAQs

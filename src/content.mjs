@@ -1,7 +1,9 @@
 import { faqPage, faqLinkSection } from './faq.mjs';
 import { introVideo, introPlayer } from './video.mjs';
+import { pageBreadcrumbs } from './schema.mjs';
 import {
   arrowLink,
+  breadcrumb,
   checkList,
   ctaBand,
   dashboardMock,
@@ -76,7 +78,6 @@ function homePage(site) {
           <h2 id="intro-video-title">Meet Capital Generations in 60 seconds.</h2>
         </div>
         ${introPlayer({ homepage: true })}
-        <p class="video-watch-link"><a href="${introVideo.path}">Watch the Capital Generations introduction on its own page</a></p>
       </div>
     </section>
 
@@ -200,7 +201,7 @@ function servicesPage(site) {
       secondaryHref: '/how-it-works',
       secondaryLabel: 'See how it works',
       visual: teamPodVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }],
+      breadcrumbItems: pageBreadcrumbs('/services'),
     })}
 
     <section class="section">
@@ -274,7 +275,7 @@ function sdrPage(site) {
       secondaryHref: '/results',
       secondaryLabel: 'See outsourced SDR results',
       visual: sdrVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'SDR teams', href: '/services/sdr-teams' }],
+      breadcrumbItems: pageBreadcrumbs('/services/sdr-teams'),
     })}
 
     <section class="section">
@@ -365,7 +366,7 @@ function aePage(site) {
       secondaryHref: '/services/full-sales-teams',
       secondaryLabel: 'Explore full sales teams',
       visual: aeVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'AE teams', href: '/services/ae-teams' }],
+      breadcrumbItems: pageBreadcrumbs('/services/ae-teams'),
     })}
 
     <section class="section">
@@ -448,7 +449,7 @@ function fullSalesPage(site) {
       secondaryHref: '/how-it-works',
       secondaryLabel: 'See how our sales teams work',
       visual: fullTeamVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Full sales teams', href: '/services/full-sales-teams' }],
+      breadcrumbItems: pageBreadcrumbs('/services/full-sales-teams'),
     })}
 
     <section class="section">
@@ -529,7 +530,7 @@ function howItWorksPage(site) {
       secondaryHref: '/services',
       secondaryLabel: 'Explore services',
       visual: processVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'How it works', href: '/how-it-works' }],
+      breadcrumbItems: pageBreadcrumbs('/how-it-works'),
     })}
 
     <section class="section process-detail">
@@ -600,7 +601,7 @@ function educationPage(site) {
       secondaryHref: '/results',
       secondaryLabel: 'See education sales results',
       visual: educationVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/education' }, { label: 'Education', href: '/industries/education' }],
+      breadcrumbItems: pageBreadcrumbs('/industries/education'),
     })}
 
     <section class="section">
@@ -681,7 +682,7 @@ function resultsPage(site) {
       secondaryHref: '/how-it-works',
       secondaryLabel: 'See how our sales teams work',
       visual: resultsVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Results', href: '/results' }],
+      breadcrumbItems: pageBreadcrumbs('/results'),
     })}
 
     <section class="section results-overview">
@@ -866,7 +867,7 @@ function aboutPage(site) {
       secondaryHref: '/how-it-works',
       secondaryLabel: 'See how we work',
       visual: aboutVisual(),
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }],
+      breadcrumbItems: pageBreadcrumbs('/about'),
     })}
 
     <section class="section about-story">
@@ -937,7 +938,7 @@ function contactPage(site) {
       secondaryHref: `mailto:${site.email}`,
       secondaryLabel: 'Send an email',
       visual: `<div class="contact-visual" role="img" aria-label="Calendar and conversation planning"><div class="contact-visual__calendar">${icon('calendar')}<strong>Book a conversation</strong><span>Choose a time that works</span><div><i></i><i></i><i></i><i></i><i></i></div></div><div class="contact-visual__note">${icon('message')}<span>Tell us what you sell, who you need to reach, and where sales is getting stuck.</span></div></div>`,
-      breadcrumbItems: [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact' }],
+      breadcrumbItems: pageBreadcrumbs('/contact'),
     })}
 
     <section class="section contact-section">
@@ -1101,7 +1102,7 @@ function videoPage(site) {
     video: true,
     body: `<section class="section video-watch">
       <div class="container video-watch__inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a><span>/</span></li><li><span aria-current="page">Company video</span></li></ol></nav>
+        ${breadcrumb(pageBreadcrumbs(introVideo.path))}
         ${eyebrow('Meet Capital Generations')}
         <h1>A sales team built around your goals.</h1>
         <p class="video-watch__lead">Get to know Capital Generations and our managed sales team approach in about a minute.</p>

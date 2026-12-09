@@ -4911,7 +4911,7 @@ h3 {
 }
 
 /* Homepage introduction: fixed space, media loaded only on activation. */
-.intro-video-section { background: #fff; }
+.intro-video-section { background: #fff; padding-bottom: clamp(24px, 3vw, 40px); }
 .intro-video-section .section-heading { text-align: center; margin: 0 auto 32px; }
 .intro-video { max-width: 960px; margin: 0 auto; }
 .intro-video__preview { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #071a33; box-shadow: 0 16px 48px rgba(7,26,51,.12); }
@@ -4987,9 +4987,8 @@ h3 {
 .intro-video__stage { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #071a33; box-shadow: 0 16px 48px rgba(7,26,51,.12); }
 .intro-video__stage video { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 .intro-video__stage .intro-video__preview { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0; cursor: pointer; box-shadow: none; }
-.video-fallback, .video-watch-link { margin-top: 16px; font-size: 1rem; color: var(--ink-soft); }
-.video-watch-link { text-align: center; }
-.video-fallback a, .video-watch-link a, .video-watch__links a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 3px; }
+.video-fallback { margin-top: 16px; font-size: 1rem; color: var(--ink-soft); }
+.video-fallback a, .video-watch__links a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 3px; }
 .video-watch { padding-top: 32px; }
 .video-watch__inner { max-width: 1030px; }
 .video-watch h1 { max-width: 900px; font-size: clamp(2rem, 4.3vw, 3.2rem); }

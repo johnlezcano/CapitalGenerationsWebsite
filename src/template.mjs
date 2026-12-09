@@ -1,5 +1,6 @@
 import { icon, primaryButton } from './components.mjs';
 import { introVideo, videoSchema } from './video.mjs';
+import { breadcrumbSchema, serviceSchema } from './schema.mjs';
 
 function esc(value = '') {
   return String(value)
@@ -121,7 +122,7 @@ function whatsappButton(site) {
 function organizationSchema(site) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     '@id': `${site.url}/#organization`,
     name: site.name,
     url: site.url,
@@ -130,7 +131,6 @@ function organizationSchema(site) {
     email: site.email,
     telephone: site.phoneE164,
     description: site.description,
-    foundingDate: site.foundedYear,
     founder: {
       '@type': 'Person',
       name: 'John Lezcano',
@@ -180,6 +180,11 @@ function webpageSchema(site, page) {
     about: { '@id': `${site.url}/#organization` },
   };
 
+  const service = serviceSchema(site, page);
+  if (service) data.mainEntity = { '@id': service['@id'] };
+  const breadcrumb = breadcrumbSchema(site, page);
+  if (breadcrumb) data.breadcrumb = { '@id': breadcrumb['@id'] };
+
   if (page.video) {
     data.video = { '@id': `${site.url}${introVideo.path}#video` };
     if (page.path === introVideo.path) data.mainEntity = data.video;
@@ -223,6 +228,10 @@ export function renderDocument({ site, page }) {
   const path = normalizePath(page.path);
   const canonical = `${site.url}${path === '/' ? '' : path}`;
   const schemas = [organizationSchema(site), websiteSchema(site), ...webpageSchema(site, { ...page, path })];
+  const service = serviceSchema(site, { ...page, path });
+  if (service) schemas.push(service);
+  const breadcrumb = breadcrumbSchema(site, { ...page, path });
+  if (breadcrumb) schemas.push(breadcrumb);
   if (page.video) schemas.push(videoSchema(site));
   const searchVerification = site.searchConsoleVerification
     ? `<meta name="google-site-verification" content="${esc(site.searchConsoleVerification)}" />`

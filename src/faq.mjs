@@ -1,4 +1,5 @@
-import { ctaBand, eyebrow } from './components.mjs';
+import { breadcrumb, ctaBand, eyebrow } from './components.mjs';
+import { pageBreadcrumbs } from './schema.mjs';
 
 export const faqGroups = [
   {
@@ -298,7 +299,7 @@ export function faqPage(site) {
     description: 'Answers about B2B sales outsourcing, SDR teams, outsourced account executives, education sales, launch planning, management, and reporting at Capital Generations.',
     faqs,
     body: `<section class="section section--dark faq-hero"><div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a><span>/</span></li><li><span aria-current="page">FAQs</span></li></ol></nav>
+      ${breadcrumb(pageBreadcrumbs('/faq'))}
       ${eyebrow('Straight answers', 'light')}
       <h1>Your sales outsourcing questions, answered.</h1>
       <p>How the teams work, what we handle, and what to expect from Capital Generations.</p>

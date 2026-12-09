@@ -1,24 +1,15 @@
-# Capital Generations Website 1.13.0
+# Capital Generations Website 1.14.0
 
-Full replacement repository with the consolidated FAQ page and video indexing preparation. Includes all source, public media, and generated dist files.
+Complete replacement package based on approved version 1.13.0. Includes all source, original public assets, and generated dist files.
 
-- /faq: 46 native expandable questions in six categories, with all 15 supplied questions included.
-- Ten previous FAQ sections replaced by contextual links to the central page.
-- /video: dedicated watch page for the original introduction video.
-- Video source and thumbnail available without a click, with preload none and no autoplay.
-- VideoObject metadata, central FAQ schema, canonical URLs, internal links, and sitemap coverage.
-- Existing service SEO changes, branding, assets, team, booking flow, contact integrations, analytics, and mobile Services performance work retained.
+- Organization replaces deprecated ProfessionalService. Numeric foundingDate omitted; visible Established 2020 retained.
+- Four Service entities reference the same CapGen provider and their matching WebPages.
+- Eleven BreadcrumbList entities match visible navigation, with Education simplified to Home > Education.
+- Dedicated FAQ page retained: the same 46 questions, answers, six categories, accordion controls, and matching FAQ data.
+- Extra homepage video link removed; direct file fallback shown only after a playback failure.
+- Homepage video bottom padding reduced to 24px to 40px. Dedicated watch page, footer link, media, and video sitemap retained.
+- Existing integrations, analytics, service content, assets, colors, and mobile Services optimizations retained.
 
-See FAQ-VIDEO-UPDATE.md for details and the Search Console steps after deployment. Google makes the final indexing decision. Production deployment has not been performed by this archive preparation task.
+Build and local checks passed. Seven Google Rich Results Test CODE tests returned valid items without critical errors. Optional address and video timestamp warnings remain because missing facts were not invented. Schema.org Validator was blocked by an unusual-traffic CAPTCHA, so its validation remains pending. Live validation follows deployment.
 
-## Verification
-
-- Build and repository validation passed for 15 HTML files and 62 generated website files.
-- Verified 46 unique questions with matching HTML and structured data, all 15 supplied questions, category anchors, and removal of the ten local FAQ sections and their FAQ schema.
-- Verified 14 indexable sitemap URLs, one video sitemap record, canonical URLs, crawl permissions, and native players with source/poster in the initial HTML.
-- Compared retained source media, team grid, result numbers, booking configuration, contact details, GA4 configuration, and prior service metadata with the previous complete build.
-- Browser checks passed for desktop FAQ click and keyboard controls, mobile FAQ controls, native video playback on Home and /video, mobile navigation to FAQs, and topic links.
-- Narrow iframe viewports at 320 and 390 pixels and desktop iframe widths of 1110 and 1280 pixels showed no horizontal document overflow for the tested pages.
-- Before play, all three tested video elements were paused with readyState 0 and no buffered ranges. Both tested playback paths reached readyState 4 with a 1920 pixel video frame and no media error.
-- Mobile Services retained its backdrop blur override.
-- No production form submission, production deployment, Search Console submission, or new PageSpeed score is claimed.
+See SCHEMA-AND-VIDEO-UPDATE.md for exact changes, test links, verification scope, limitations, and the deployment checklist. Upload instructions are in UPLOAD-TO-GITHUB.txt.
