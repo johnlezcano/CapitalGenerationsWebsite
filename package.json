@@ -1,6 +1,6 @@
 {
   "name": "capital-generations-website",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "private": true,
   "description": "Production-ready marketing website for Capital Generations.",
   "type": "module",
@@ -8,8 +8,8 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
-    "check": "node scripts/check.mjs",
-    "validate": "node scripts/build.mjs && node scripts/check.mjs"
+    "check": "node scripts/check.mjs && node scripts/check-insights.mjs",
+    "validate": "node scripts/build.mjs && npm run check"
   },
   "engines": {
     "node": ">=20.9"

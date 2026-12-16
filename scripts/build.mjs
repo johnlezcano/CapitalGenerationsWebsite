@@ -42,6 +42,8 @@ async function build() {
   const javascript = await readFile(path.join(root, 'src', 'main.js'), 'utf8');
   await writeFile(path.join(dist, 'assets', 'styles.css'), minifyCss(css));
   await copyFile(path.join(root, 'src', 'main.js'), path.join(dist, 'assets', 'main.js'));
+  await copyFile(path.join(root, 'src', 'insights.js'), path.join(dist, 'assets', 'insights.js'));
+  await writeFile(path.join(dist, 'assets', 'insights.css'), minifyCss(await readFile(path.join(root, 'src', 'insights.css'), 'utf8')));
 
   const pages = buildPages(site);
   const services = pages.find((page) => page.path === '/services');
@@ -68,10 +70,13 @@ async function build() {
       const videoEntry = page.path === introVideo.path
         ? `\n    <video:video>\n      <video:thumbnail_loc>${xmlEscape(`${site.url}${introVideo.poster}`)}</video:thumbnail_loc>\n      <video:title>${xmlEscape(introVideo.name)}</video:title>\n      <video:description>${xmlEscape(introVideo.description)}</video:description>\n      <video:content_loc>${xmlEscape(`${site.url}${introVideo.src}`)}</video:content_loc>\n      <video:duration>${introVideo.durationSeconds}</video:duration>\n      <video:publication_date>${introVideo.uploadDate}</video:publication_date>\n    </video:video>`
         : '';
-      return `  <url>\n    <loc>${xmlEscape(url)}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>${videoEntry}\n  </url>`;
+      return `  <url>\n    <loc>${xmlEscape(url)}</loc>\n    <lastmod>${page.lastmod || now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>${videoEntry}\n  </url>`;
     })
     .join('\n')}\n</urlset>\n`;
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
+  const llms = await readFile(path.join(root, 'public', 'llms.txt'), 'utf8');
+  const articles = pages.filter((page) => page.path.startsWith('/insights/') && page.datePublished);
+  await writeFile(path.join(dist, 'llms.txt'), `${llms.trim()}\n\n## Published Insights\n\n${articles.map((page) => `- [${page.ogTitle}](${site.url}${page.path}): ${page.description}`).join('\n')}\n`, 'utf8');
 
   await writeFile(
     path.join(dist, 'robots.txt'),

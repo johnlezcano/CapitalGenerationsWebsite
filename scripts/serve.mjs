@@ -25,6 +25,7 @@ const mime = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.mp4': 'video/mp4',
+  '.pdf': 'application/pdf',
   '.webmanifest': 'application/manifest+json',
 };
 

@@ -1,6 +1,7 @@
 import { faqPage, faqLinkSection } from './faq.mjs';
 import { introVideo, introPlayer } from './video.mjs';
 import { pageBreadcrumbs } from './schema.mjs';
+import { buildInsightsPages } from './insights.mjs';
 import {
   arrowLink,
   breadcrumb,
@@ -797,11 +798,11 @@ function teamSection() {
             height="800"
             loading="lazy"
             decoding="async"
-            alt="John Lezcano, Founder and Managing Director of Capital Generations"
+            alt="John Lezcano, Founder and CEO of Capital Generations"
           />
         </div>
         <div class="founder-profile__content">
-          <span class="founder-profile__role">Founder and Managing Director</span>
+          <span class="founder-profile__role">Founder and CEO</span>
           <h3>John Lezcano</h3>
           <p>John leads Capital Generations with a focus on building sales teams that work in the real world. He works closely with clients on strategy, team structure, execution, and growth while overseeing the people and processes behind each engagement. His approach comes from years of building and managing outbound sales teams and understanding firsthand how much work goes into recruiting, training, coaching, and keeping a sales organization accountable.</p>
           <p>He founded Capital Generations around a simple idea: clients should get more than a rep. They should get a team that understands their business, stays close to the work, and takes responsibility for helping create real pipeline.</p>
@@ -1046,6 +1047,7 @@ export function buildPages(site) {
     bookingPage(site),
     faqPage(site),
     videoPage(site),
+    ...buildInsightsPages(site),
   ];
 }
 

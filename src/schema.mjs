@@ -25,7 +25,7 @@ export function pageBreadcrumbs(path) {
 }
 
 export function breadcrumbSchema(site, page) {
-  const items = pageBreadcrumbs(page.path);
+  const items = page.breadcrumbs || pageBreadcrumbs(page.path);
   if (items.length < 2) return null;
   return {
     '@context': 'https://schema.org',

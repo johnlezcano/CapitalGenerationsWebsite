@@ -172,7 +172,7 @@ try {
   const aboutHtml = await readFile(aboutHtmlPath, 'utf8');
   const requiredTeamCopy = [
     'John Lezcano',
-    'Founder and Managing Director',
+    'Founder and CEO',
     '>Gustavo Neves<',
     '>Gabriel Aguiar<',
     '>Fernanda Monello<',

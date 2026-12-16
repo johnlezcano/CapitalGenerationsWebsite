@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.16.0: Insights and Founder and CEO update
+
+- Added Insights to desktop/mobile navigation and the Company footer.
+- Added one reusable article/card template and a centralized 23 post content collection.
+- Added nine card listings, progressive Load More, two further crawlable archive pages, and three recent article recommendations.
+- Hosted selected original graphics, 48 optimized media images, seven PDF documents and article social sharing images locally.
+- Added native swipe/scroll carousels, accessible buttons, readable media transcriptions and PDF viewing/download fallbacks.
+- Added Article/BlogPosting and breadcrumb data, original LinkedIn publication dates, unique SEO and social metadata, sitemap and llms.txt generation.
+- Updated John Lezcano's title, photo alternative text and organization founder jobTitle to Founder and CEO.
+- Preserved existing design, original assets, FAQ content, global JS, analytics, booking, contact setup and mobile Services work.
+- Added content inventory, maintenance instructions and Insights validation.
+
 ## 1.15.0: Compact spacing and Nicole portrait framing
 
 - Reduced standard section padding by about 25 to 30 percent on desktop and mobile.

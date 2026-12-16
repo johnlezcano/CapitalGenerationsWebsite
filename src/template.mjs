@@ -50,6 +50,7 @@ function header(site, currentPath) {
         ${navAnchor('Results', '/results', currentPath)}
         ${navAnchor('Education', '/industries/education', currentPath)}
         ${navAnchor('About', '/about', currentPath)}
+        ${navAnchor('Insights', '/insights', currentPath)}
         ${navAnchor('FAQs', '/faq', currentPath)}
         <div class="site-nav__mobile-contact">
           ${navAnchor('Contact', '/contact', currentPath)}
@@ -93,6 +94,7 @@ function footer(site) {
             <a href="/how-it-works">How it works</a>
             <a href="/results">Results</a>
             <a href="/about">About</a>
+            <a href="/insights">Insights</a>
             <a href="/faq">FAQs</a>
             <a href="/video">Company video</a>
             <a href="/contact">Contact</a>
@@ -134,7 +136,7 @@ function organizationSchema(site) {
     founder: {
       '@type': 'Person',
       name: 'John Lezcano',
-      jobTitle: 'Founder and Managing Director',
+      jobTitle: 'Founder and CEO',
       image: `${site.url}/assets/team/john-640.webp`,
     },
     contactPoint: {
@@ -182,6 +184,7 @@ function webpageSchema(site, page) {
 
   const service = serviceSchema(site, page);
   if (service) data.mainEntity = { '@id': service['@id'] };
+  if (page.mainEntity) data.mainEntity = page.mainEntity;
   const breadcrumb = breadcrumbSchema(site, page);
   if (breadcrumb) data.breadcrumb = { '@id': breadcrumb['@id'] };
 
@@ -233,6 +236,7 @@ export function renderDocument({ site, page }) {
   const breadcrumb = breadcrumbSchema(site, { ...page, path });
   if (breadcrumb) schemas.push(breadcrumb);
   if (page.video) schemas.push(videoSchema(site));
+  if (page.linkedData) schemas.push(...page.linkedData);
   const searchVerification = site.searchConsoleVerification
     ? `<meta name="google-site-verification" content="${esc(site.searchConsoleVerification)}" />`
     : '<!-- Search Console is verified through DNS -->';
@@ -259,28 +263,32 @@ export function renderDocument({ site, page }) {
   <meta name="theme-color" content="#071a33" />
   ${searchVerification}
 
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${esc(page.ogType || 'website')}" />
   <meta property="og:site_name" content="${esc(site.name)}" />
   <meta property="og:title" content="${esc(page.ogTitle || page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:url" content="${canonical}" />
-  <meta property="og:image" content="${site.url}/assets/images/og-default.jpg" />
+  <meta property="og:image" content="${site.url}${esc(page.ogImage || '/assets/images/og-default.jpg')}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Capital Generations: managed outsourced SDR and AE teams" />
+  <meta property="og:image:alt" content="${esc(page.ogImageAlt || 'Capital Generations: managed outsourced SDR and AE teams')}" />
+  ${page.datePublished ? `<meta property="article:published_time" content="${esc(page.datePublished)}" />` : ''}
+  ${page.dateModified ? `<meta property="article:modified_time" content="${esc(page.dateModified)}" />` : ''}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(page.ogTitle || page.title)}" />
   <meta name="twitter:description" content="${esc(page.description)}" />
-  <meta name="twitter:image" content="${site.url}/assets/images/og-default.jpg" />
+  <meta name="twitter:image" content="${site.url}${esc(page.ogImage || '/assets/images/og-default.jpg')}" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/icon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icon-180.png" />
   <link rel="manifest" href="/site.webmanifest" />
   ${page.inlineStyles ? `<style>${page.inlineStyles}</style>` : '<link rel="stylesheet" href="/assets/styles.css" />'}
-  <script type="application/ld+json">${JSON.stringify(schemas)}</script>
+  ${(page.stylesheets || []).map((href) => `<link rel="stylesheet" href="${esc(href)}" />`).join('\n  ')}
+  <script type="application/ld+json">${JSON.stringify(schemas).replaceAll('<', '\\u003c')}</script>
   ${googleTag}
   <script src="/assets/main.js" defer></script>
+  ${(page.scripts || []).map((src) => `<script src="${esc(src)}" defer></script>`).join('\n  ')}
 </head>
 <body class="${esc(page.bodyClass || '')}" data-page-path="${path}">
   <a class="skip-link" href="#main-content">Skip to main content</a>

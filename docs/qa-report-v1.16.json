@@ -1,0 +1,27 @@
+{
+  "version": "1.16.0",
+  "baseVersion": "1.15.0",
+  "articles": 23,
+  "indexablePages": 40,
+  "htmlPages": 41,
+  "generatedFiles": 229,
+  "newMediaFiles": 139,
+  "optimizedSlideAndGraphicImages": 48,
+  "hostedPdfs": 7,
+  "automatedValidation": "passed",
+  "localHttpChecks": "passed including PDF MIME and custom 404",
+  "existingMainContent": "preserved except About title and alt",
+  "existingPublicAssets": "byte identical",
+  "siteConfig": "byte identical",
+  "vercelConfig": "byte identical",
+  "globalMainJs": "byte identical",
+  "googleRichResultsCode": {
+    "result": "4 valid items; Article and Breadcrumb valid; no critical errors",
+    "organization": "noncritical issues remain",
+    "url": "https://search.google.com/test/rich-results/result?id=mFv57f-VFRR_DNo59e7WoA",
+    "scope": "Representative article schema fixture, not a live URL or visual test"
+  },
+  "interactivePreview": "unavailable: cloud browser could not reach local preview",
+  "lighthouse": "not run",
+  "liveDeployment": "not performed"
+}

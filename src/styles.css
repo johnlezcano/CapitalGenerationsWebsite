@@ -5091,3 +5091,9 @@ body .section.faq-referral {
 .team-profile-card:hover .team-profile-card__media--nicole img {
   transform: scale(1.222);
 }
+
+/* Keep the extra Insights link within the existing desktop header. */
+@media (min-width: 1101px) {
+  .site-nav { gap: clamp(12px, 1.5vw, 22px); }
+  .site-header__inner { gap: 18px; }
+}

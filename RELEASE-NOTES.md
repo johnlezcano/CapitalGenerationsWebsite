@@ -1,16 +1,14 @@
-# Capital Generations Website 1.15.0
+# Capital Generations Website 1.16.0
 
-Complete replacement build based on approved version 1.14.0. All source files, original public assets, and generated dist files are included.
+Complete replacement build based on the approved 1.15.0 release.
 
-- Tighter section padding throughout the site, about 25 to 30 percent less for standard sections.
-- Reduced hero minimum heights so excess blank space does not remain after padding changes.
-- Minimal FAQ reminder strips: 12px padding above and below, with a 6px mobile row gap.
-- Nicole's portrait reframed higher with a targeted CSS crop, preserving the original photo and card dimensions.
-- Dedicated FAQ page, its layout, 46 questions and answers, categories, and accordion behavior retained.
-- Existing schema, content, assets, colors, navigation, analytics, contact integrations, booking flow, video setup, and Services mobile performance work retained.
+- Adds Insights, 23 selected articles, three archive pages, local media and PDF downloads.
+- Three columns on desktop, two on tablets, one on mobile; nine cards initially with Load More and ordinary archive links.
+- One reusable article template with original dates, Capital Generations publisher, breadcrumbs, optional original LinkedIn link, three other recent publications, and existing booking CTA.
+- Responsive carousels support arrows, indicators, keyboard and native swipe/scroll. PDF embeds load only when opened; all PDF open/download links work independently.
+- Full article text and media transcriptions are available in initial HTML. Article metadata, publisher references, breadcrumb data, sitemap and llms.txt are generated from the content collection.
+- Founder and CEO replaces the old title in all generated pages.
+- Existing FAQ content, original assets, site configuration, redirects, main.js, booking and contact integrations are retained.
+- No new build dependencies, API access, authentication, CMS, database, subscriptions, categorization or tagging.
 
-npm run validate passed for 15 HTML files and 62 generated files. Output comparisons confirmed unchanged JSON-LD on every page, identical dedicated FAQ HTML, and unchanged public media and integration configuration. Generated Services CSS retains the compact responsive rules.
-
-No interactive browser visual check or new external schema test is claimed for this release. The prior schema test results and warnings are documented in SCHEMA-AND-VIDEO-UPDATE.md. Live review remains pending deployment.
-
-See SPACING-PHOTO-UPDATE.md for details and UPLOAD-TO-GITHUB.txt for installation.
+npm run validate checks all 41 HTML pages and complete generated output. INSIGHTS-UPDATE.md records the additional checks, browser review and deployment follow up. UPLOAD-TO-GITHUB.txt gives the replacement steps.

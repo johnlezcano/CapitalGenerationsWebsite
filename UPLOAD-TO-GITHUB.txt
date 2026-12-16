@@ -1,25 +1,26 @@
-COMPLETE WEBSITE UPDATE: VERSION 1.15.0
+COMPLETE WEBSITE UPDATE: VERSION 1.16.0
 
 1. Extract this ZIP into a separate folder on your computer.
-2. In GitHub Desktop, select your existing CapGen repository.
+2. In GitHub Desktop, select the existing CapGen repository.
 3. Choose Repository > Show in Explorer to open its local folder.
-4. Copy ALL extracted files and folders into that repository folder.
-5. Choose Replace when Windows asks about existing files.
-   Copy the contents, not the ZIP and not an enclosing folder.
-   package.json, package-lock.json, and vercel.json belong at the repository root.
-   Keep your repository's existing .git folder.
-6. Return to GitHub Desktop and review the changes.
-7. Commit with a description such as "Tighten section spacing and align Nicole portrait".
-8. Click Push origin. Vercel builds automatically from the connected branch.
-9. Wait until the deployment is Ready, then review the live site on desktop and mobile.
-10. Let this chat know the deployment is live if you want the live files checked again.
+4. Copy ALL extracted contents into that repository folder.
+5. Replace matching files. Copy the contents, not the ZIP or a parent folder.
+   package.json, package-lock.json and vercel.json belong at the repository root.
+   Preserve the repository's existing .git folder.
+6. Return to GitHub Desktop and review the changed and added files.
+7. Commit: Add Insights and update Founder and CEO title.
+8. Click Push origin. Vercel builds from the existing connected branch.
+9. Wait for the production deployment to show Ready.
+10. Check /insights, an article, Load More, a carousel, a PDF download, About,
+    the mobile menu, /services, /book, /faq and /video.
+11. Review /sitemap.xml and /llms.txt. New Insights URLs are included automatically.
 
-This is the COMPLETE repository, including source, public assets, and generated dist.
-No node_modules folder is included. Vercel installs dependencies during deployment.
+This is the COMPLETE repository, including source, public assets and generated dist.
+No node_modules folder is included. Vercel installs the same dependencies.
 No old repository files need to be deleted for this release.
 Vercel build command: npm run build
 Vercel output directory: dist
 
-The dedicated FAQ page stays unchanged. This release changes section spacing,
-the small FAQ reminder strips on other pages, and Nicole's displayed photo crop.
-See SPACING-PHOTO-UPDATE.md for full details and verification limits.
+The Insights content is independent of LinkedIn. No additional SEO files or API
+configuration are required to publish this release. A production Search Console
+inspection can confirm how Google sees the new pages after deployment.
