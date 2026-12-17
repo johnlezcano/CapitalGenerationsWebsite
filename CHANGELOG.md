@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.16.1: Portrait carousels and simpler Insights presentation
+
+- Sized portrait carousel frames from their slide proportions and centered them on all screen sizes.
+- Set explicit slide-track width and positioned slide images inside stable frames to prevent intrinsic image sizing from shifting the layout.
+- Changed the landing/archive H1 to Insights, retaining existing SEO metadata.
+- Kept all article slides/images and one Open PDF in a new tab link.
+- Removed the embedded PDF viewer, duplicate download link and unused viewer JS/CSS.
+- Retained the collapsed crawlable graphic/slide text without content changes.
+- Preserved article content, media, schema, canonical URLs, descriptions and unrelated pages.
+
 ## 1.16.0: Insights and Founder and CEO update
 
 - Added Insights to desktop/mobile navigation and the Company footer.

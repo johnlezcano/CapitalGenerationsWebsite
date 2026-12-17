@@ -1,14 +1,16 @@
-# Capital Generations Website 1.16.0
+# Capital Generations Website 1.16.1
 
-Complete replacement build based on the approved 1.15.0 release.
+Complete replacement build based on the approved 1.16.0 Insights and CEO release.
 
-- Adds Insights, 23 selected articles, three archive pages, local media and PDF downloads.
-- Three columns on desktop, two on tablets, one on mobile; nine cards initially with Load More and ordinary archive links.
-- One reusable article template with original dates, Capital Generations publisher, breadcrumbs, optional original LinkedIn link, three other recent publications, and existing booking CTA.
-- Responsive carousels support arrows, indicators, keyboard and native swipe/scroll. PDF embeds load only when opened; all PDF open/download links work independently.
-- Full article text and media transcriptions are available in initial HTML. Article metadata, publisher references, breadcrumb data, sitemap and llms.txt are generated from the content collection.
-- Founder and CEO replaces the old title in all generated pages.
-- Existing FAQ content, original assets, site configuration, redirects, main.js, booking and contact integrations are retained.
-- No new build dependencies, API access, authentication, CMS, database, subscriptions, categorization or tagging.
+- Portrait carousels use the correct proportions and automatic horizontal centering at every screen width.
+- Each slide fills a stable frame with contain fitting and an explicit center position. Full slide content remains visible.
+- Landscape carousels retain their wide presentation.
+- The landing/archive heading is now Insights. Existing SEO titles, descriptions and schema remain unchanged.
+- Original slides and graphics remain displayed in each article. The only PDF action is Open PDF in a new tab.
+- The extra embedded PDF viewer and separate download action are removed, including unused viewer JavaScript/CSS.
+- Collapsed graphic/slide transcriptions stay unchanged in the crawlable HTML.
+- All 23 articles, original media, Founder and CEO title, analytics, booking, FAQs and other pages are preserved.
 
-npm run validate checks all 41 HTML pages and complete generated output. INSIGHTS-UPDATE.md records the additional checks, browser review and deployment follow up. UPLOAD-TO-GITHUB.txt gives the replacement steps.
+Build validation passed for 41 HTML files and 229 generated files. Preservation checks confirm identical content/media, identical JSON-LD on every page, unchanged canonical/meta descriptions, and exactly one PDF action in each of the seven PDF articles. Source-based sizing calculations cover mobile, tablet and desktop widths. These are not an interactive browser rendering test: the cloud browser could not reach the local preview.
+
+See INSIGHTS-DISPLAY-UPDATE.md and UPLOAD-TO-GITHUB.txt. Deploy through the existing GitHub Desktop/Vercel workflow; no settings, API access or new dependency is required.

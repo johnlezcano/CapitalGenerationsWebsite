@@ -1,16 +1,14 @@
-# QA Report: Version 1.16.0
+# QA Report: Version 1.16.1
 
-- Complete replacement based on approved 1.15.0.
-- 40 indexable pages plus custom 404; 41 HTML files and 229 generated files pass validation.
-- Only the 23 selected publications are included, with confirmed dates and media choices.
-- Original main page content is preserved except the approved About title/alternative text update.
-- Existing schema is preserved except Founder and CEO; the new articles have BlogPosting, breadcrumb and publisher relationships.
-- All original public assets, site.config.mjs, vercel.json and main.js are unchanged.
-- FAQ content, categories and all 46 answers are unchanged.
-- Local HTTP route/status/PDF MIME checks pass, including the custom 404.
-- Every article is reachable through ordinary Insights links without JavaScript and appears in sitemap.xml and llms.txt.
-- Representative Article and Breadcrumb data pass Google Rich Results CODE validation with no critical errors. Existing Organization noncritical issues remain.
-- The local preview was inaccessible to the cloud browser. No interactive desktop/mobile browser pass, carousel click/swipe pass, or Lighthouse score is claimed.
-- Production deployment and live validation remain to be completed after upload.
+- Build and validation passed: 40 indexable pages plus custom 404, 41 HTML files and 229 generated files.
+- All 23 existing Insights articles, original media and publication dates are retained.
+- Six portrait carousels have proportionally sized, centered frames; the landscape carousel keeps its wide frame.
+- The landing/archive H1 is Insights.
+- All seven PDF articles retain their slides/images with one Open PDF in a new tab link. Extra iframe and download controls are absent.
+- All 12 collapsed media transcripts are identical to 1.16.0.
+- JSON-LD, canonical URLs and meta descriptions are unchanged on all pages.
+- The 15 non-Insights pages are byte identical to 1.16.0.
+- Site/Vercel configuration, original public assets, global JS/CSS, FAQ content, booking and video are unchanged.
+- Source/calculation checks cover mobile, tablet and desktop sizes. Browser visual testing remains pending because the cloud browser could not reach the local preview.
 
-See INSIGHTS-UPDATE.md for architecture, maintenance, event tracking, exact verification and review limits.
+See INSIGHTS-DISPLAY-UPDATE.md for exact implementation and verification scope.

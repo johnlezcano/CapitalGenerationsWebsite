@@ -1,4 +1,4 @@
-COMPLETE WEBSITE UPDATE: VERSION 1.16.0
+COMPLETE WEBSITE UPDATE: VERSION 1.16.1
 
 1. Extract this ZIP into a separate folder on your computer.
 2. In GitHub Desktop, select the existing CapGen repository.
@@ -8,10 +8,11 @@ COMPLETE WEBSITE UPDATE: VERSION 1.16.0
    package.json, package-lock.json and vercel.json belong at the repository root.
    Preserve the repository's existing .git folder.
 6. Return to GitHub Desktop and review the changed and added files.
-7. Commit: Add Insights and update Founder and CEO title.
+7. Commit: Center portrait carousels and simplify Insights PDF links.
 8. Click Push origin. Vercel builds from the existing connected branch.
 9. Wait for the production deployment to show Ready.
-10. Check /insights, an article, Load More, a carousel, a PDF download, About,
+10. Check the Insights heading, portrait carousels on desktop/tablet/mobile,
+    the single Open PDF in a new tab link, retained slide text, About,
     the mobile menu, /services, /book, /faq and /video.
 11. Review /sitemap.xml and /llms.txt. New Insights URLs are included automatically.
 

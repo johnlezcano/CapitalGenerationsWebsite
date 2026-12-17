@@ -1,0 +1,28 @@
+{
+  "version": "1.16.1",
+  "baseline": "1.16.0",
+  "validation": "passed",
+  "articles": 23,
+  "htmlFiles": 41,
+  "generatedFiles": 229,
+  "pdfArticlesWithExactlyOnePdfLink": 7,
+  "portraitCarousels": 6,
+  "landscapeCarousels": 1,
+  "unchangedMediaTranscripts": 12,
+  "portraitSizingModelViewports": [
+    320,
+    390,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "contentCollection": "byte identical",
+  "publicAssets": "byte identical",
+  "originalSitePages": "byte identical HTML",
+  "schema": "identical JSON-LD on all 41 pages",
+  "canonicalAndMetaDescriptions": "unchanged",
+  "siteConfig": "unchanged",
+  "vercelConfig": "unchanged",
+  "browserVisualReview": "unavailable: cloud browser local preview connection refused; geometry checks are source/model checks, not a browser rendering pass"
+}

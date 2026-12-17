@@ -86,15 +86,4 @@
     update();
   });
 
-  document.querySelectorAll('[data-insights-document]').forEach((details) => {
-    details.addEventListener('toggle', () => {
-      const container = details.querySelector('[data-document-container]');
-      if (!details.open || container.querySelector('iframe')) return;
-      const frame = document.createElement('iframe');
-      frame.title = container.dataset.documentTitle;
-      frame.src = container.dataset.documentSrc;
-      frame.loading = 'lazy';
-      container.append(frame);
-    });
-  });
 })();
